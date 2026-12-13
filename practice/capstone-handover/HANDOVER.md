@@ -56,8 +56,7 @@ a trusted author. Tests cover synthetic strings, not arbitrary data or UI input.
 ## Fresh contributor and independent challenge
 
 `new-contributor/observed.txt` records a fresh local bundle import, no remotes,
-annotated tag types, peeled and embedded commits, checksums and the archive
-bytes for `tasks.py` and `demo.py` against the tagged Git blobs,
+annotated tag types, peeled and embedded commits, checksums and the complete archive file inventory and bytes against the tagged Git blobs,
 ten passing tests and all three CLI demonstrations. This is a new working copy
 on the same machine, **not an independent human or a fresh operating system**.
 
@@ -67,7 +66,7 @@ write expected output, run `test_no_match_does_not_delete_tasks` and preserve th
 failure. Restore only the bad line, rerun the suite, and retain both results. Do
 not alter existing tags or the supplied known-good evidence. Also try changing
 only `tested_commit` in a copied release record: a checksum alone still passes,
-but the contributor verifier's source-ID comparison must reject the claim.
+but the contributor verifier's source-ID comparison must reject the claim. In a separate disposable copy, a repacked archive could also retain its embedded commit ID while carrying an altered test file. Even if both digest records were updated to match that tar, the full tagged-tree comparison must reject the changed member. This verifies the fixture against the local tag, not the publisher’s identity.
 
 ## Course stage reporting and handover decision
 

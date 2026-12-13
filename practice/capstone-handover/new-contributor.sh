@@ -44,10 +44,29 @@ for tag in ('v1.0.0', 'v1.0.2'):
     assert record['sha256'] == hashlib.sha256(archive.read_bytes()).hexdigest()
     with tarfile.open(archive) as tar:
         assert tar.pax_headers['comment'] == peeled
-        for name in ('tasks.py', 'demo.py'):
-            source = subprocess.check_output(['git', '-C', sys.argv[1], 'show', f'{peeled}:{name}'])
-            with tar.extractfile(name) as packed:
-                assert packed.read() == source
+        entries = subprocess.check_output(
+            ['git', '-C', sys.argv[1], 'ls-tree', '-rz', '--full-tree', peeled])
+        expected = {}
+        for entry in entries.split(b'\0'):
+            if not entry:
+                continue
+            meta, raw_name = entry.split(b'\t', 1)
+            mode, kind, oid = meta.decode().split()
+            assert kind == 'blob' and mode == '100644', 'Unsupported fixture entry'
+            expected[raw_name.decode()] = oid
+        members = tar.getmembers()
+        assert len({m.name for m in members}) == len(members), 'Duplicate archive path'
+        actual = {m.name: m for m in members if m.isfile()}
+        assert set(actual) == set(expected), 'Archive source inventory differs from tag'
+        expected_dirs = {str(parent) + '/' for name in expected
+                         for parent in Path(name).parents if str(parent) != '.'}
+        for member in members:
+            if not member.isfile():
+                assert member.isdir() and member.name.rstrip('/') + '/' in expected_dirs
+        for name, oid in expected.items():
+            source = subprocess.check_output(['git', '-C', sys.argv[1], 'cat-file', 'blob', oid])
+            with tar.extractfile(actual[name]) as packed:
+                assert packed.read() == source, 'Archive member differs from tag: ' + name
     print(tag, 'tag, archive and evidence match', peeled)
 PY
     cd "$review/checkout"
