@@ -1,0 +1,23 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 46: Release cycle
+Resource: Release evidence inspection checklist
+Purpose: Confirm that the capstone release has an inspectable connection between its check, commit, tag, artifact, and published evidence.
+
+[ ] The local "main" branch is synchronized with "origin/main".
+[ ] The working tree was clean before the capstone check ran.
+[ ] "npm test" completed successfully on the merged capstone state.
+[ ] "TESTED_COMMIT" was captured only after the successful check.
+[ ] The working tree remained clean after the check.
+[ ] The approved tag name was unused before creation.
+[ ] The annotated tag was created against "TESTED_COMMIT" explicitly.
+[ ] "git rev-parse \"$TAG^{commit}\"" matched "TESTED_COMMIT".
+[ ] The artifact was generated from the tagged commit, not from uncommitted working-tree files.
+[ ] The checksum file was verified successfully before upload.
+[ ] The evidence record contains the tag, full commit hash, check command, result, artifact name, and checksum.
+[ ] Only the intended tag was pushed.
+[ ] The dereferenced remote tag commit matched "TESTED_COMMIT".
+[ ] The GitHub release used the existing remote tag.
+[ ] The artifact, checksum file, and evidence record appear as release assets.
+[ ] A fresh download of the release artifact passed checksum verification.
+[ ] The published "v1.0.0" tag remains unchanged as the known-good release reference.
+
+Verified course plan date: 2026-11-03

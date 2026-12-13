@@ -1,0 +1,36 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 7: Challenge and review: Repository foundations
+Resource: Altered-stage fixture
+Purpose: Reproduce the review exercise in the clean training repository after its initial commit.
+
+Use a disposable or backed-up training repository. Start only when git status --short prints nothing. The README must already document how to start the application. Run these commands from the repository root in a POSIX shell or Git Bash:
+
+git status --short
+git log -1 --format='%h %s'
+printf '\n## Before you contribute\nRun the application start command documented above and check that it launches.\n' >> README.md
+printf 'local exercise output; not a project file\n' > review-output.tmp
+git add README.md review-output.tmp
+printf '\nDraft for later: add a troubleshooting example.\n' >> README.md
+
+git status --short
+git diff --cached --name-status
+git diff --cached -- README.md review-output.tmp
+git diff -- README.md
+
+Pause and explain both staged paths before correcting anything. Then run:
+
+git restore --staged -- review-output.tmp
+git status --short
+rm -- review-output.tmp
+git status --short
+git diff --cached --name-status
+git diff --cached -- README.md
+git diff -- README.md
+git commit -m "Document contribution check"
+git log -2 --oneline
+git show --stat --oneline HEAD
+git status --short
+git diff -- README.md
+
+If using PowerShell for the removal step, use Remove-Item review-output.tmp instead of rm -- review-output.tmp. Do not run the fixture twice on the same repository without resetting the exercise in a separate disposable copy.
+
+Verified course plan date: 2026-11-03

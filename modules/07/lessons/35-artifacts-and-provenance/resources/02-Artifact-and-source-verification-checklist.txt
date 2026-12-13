@@ -1,0 +1,28 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 35: Artifacts and provenance
+Resource: Artifact and source verification checklist
+Purpose: Give a builder or reviewer a concise check before accepting an artifact record.
+
+BUILDER
+
+[ ] Start from the intended committed revision.
+[ ] Confirm there are no unexpected staged, unstaged, or untracked source files.
+[ ] Record the complete output of git rev-parse --verify 'HEAD^{commit}'.
+[ ] Use the repository's documented dependency, build, and packaging commands.
+[ ] Record relevant build-tool versions.
+[ ] Identify the exact artifact path and filename.
+[ ] Calculate a SHA-256 checksum from the completed artifact.
+[ ] Record the artifact path, checksum, source commit, build command, and tool versions.
+[ ] Keep the checksum record paired with the artifact and build record.
+
+REVIEWER
+
+[ ] Confirm the expected artifact filename is present.
+[ ] Recalculate the artifact checksum rather than trusting its filename.
+[ ] Confirm the recalculated checksum matches the recorded SHA-256 value.
+[ ] Resolve the complete recorded source commit in the repository.
+[ ] Inspect the claimed commit and the recorded build context.
+[ ] Treat a checksum mismatch as a different or damaged artifact.
+[ ] Remember that a checksum match proves byte identity, not that the artifact was built from the claimed commit.
+[ ] Require a controlled reproducible build or stronger provenance evidence when independent source-to-artifact proof is necessary.
+
+Verified course plan date: 2026-11-03

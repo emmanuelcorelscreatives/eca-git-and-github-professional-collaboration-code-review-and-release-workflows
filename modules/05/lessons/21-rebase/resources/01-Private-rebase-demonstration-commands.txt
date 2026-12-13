@@ -1,0 +1,64 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 21: Rebase
+Resource: Private rebase demonstration commands
+Purpose: Create the disposable clean history and repeat the before-and-after rebase verification in Git Bash, macOS, or Linux.
+
+Prerequisite: Git authorship is already configured.
+
+# Create the disposable repository
+mkdir lesson-21-rebase-lab
+cd lesson-21-rebase-lab
+git init -b main
+mkdir -p app test
+printf '<h1>Checkout</h1>\n<div id="summary"></div>\n' > app/checkout.html
+git add app/checkout.html
+git commit -m "Add checkout shell"
+
+# Create two private feature commits
+git switch -c feature/delivery-estimate
+printf '<h1>Checkout</h1>\n<div id="summary"></div>\n<p id="delivery-estimate">Arrives in 3-5 days</p>\n' > app/checkout.html
+git add app/checkout.html
+git commit -m "Add delivery estimate"
+printf 'delivery estimate appears on checkout\n' > test/delivery-estimate.txt
+git add test/delivery-estimate.txt
+git commit -m "Test delivery estimate"
+
+# Advance main independently without creating a conflict
+git switch main
+printf 'body { color: #202124; }\n' > app/theme.css
+git add app/theme.css
+git commit -m "Add checkout theme"
+git switch feature/delivery-estimate
+
+# Inspect the prepared state
+git branch --show-current
+git status --short
+git log --graph --oneline --decorate --all
+
+# Record the original identities
+OLD_BASE=$(git merge-base main HEAD)
+OLD_DELIVERY=$(git rev-parse HEAD~1)
+OLD_TEST=$(git rev-parse HEAD)
+printf 'old base     %.12s\nold delivery %.12s\nold test     %.12s\n' "$OLD_BASE" "$OLD_DELIVERY" "$OLD_TEST"
+
+# Replay the private commits onto main
+git rebase main
+git log --graph --oneline --decorate --all
+
+# Record and verify the new history
+NEW_BASE=$(git rev-parse HEAD~2)
+NEW_DELIVERY=$(git rev-parse HEAD~1)
+NEW_TEST=$(git rev-parse HEAD)
+test "$NEW_BASE" = "$(git rev-parse main)" && echo "new base matches main"
+test "$OLD_DELIVERY" != "$NEW_DELIVERY" && echo "delivery identity changed"
+test "$OLD_TEST" != "$NEW_TEST" && echo "test identity changed"
+
+# Compare old and new parents
+git show -s --format='old delivery: %h parent=%p subject=%s' "$OLD_DELIVERY"
+git show -s --format='new delivery: %h parent=%p subject=%s' "$NEW_DELIVERY"
+git show -s --format='old test:     %h parent=%p subject=%s' "$OLD_TEST"
+git show -s --format='new test:     %h parent=%p subject=%s' "$NEW_TEST"
+
+# Verify the branch contribution
+git diff --stat main..HEAD
+
+Verified course plan date: 2026-11-03

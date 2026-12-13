@@ -1,0 +1,57 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 31: Challenge and review: Repository governance
+Resource: governance-review.txt
+Purpose: Record the failed-check evidence and reason separately about approval, merge permission, and bypass.
+
+Repository and pull request:
+Target branch:
+Latest pull request commit:
+
+OBSERVED CHECK
+Expected result for the deliberately broken change: failure
+Actual conclusion shown:
+Exact check name:
+Run and commit checked:
+Failing job and step:
+Short diagnostic excerpt or precise description:
+
+OBSERVED MERGE STATE
+Merge-area wording:
+Does the message name this exact check as required?
+Other stated obstacles:
+
+APPLICABLE PROTECTION
+Ruleset or classic branch protection:
+Target branch matches because:
+Ruleset enforcement status, if applicable:
+Exact required check name:
+Required review conditions:
+Bypass list and access mode, if applicable:
+Classic rule's administrator-bypass setting, if applicable:
+Other applicable rules:
+Observed live enforcement, or documented workflow only:
+
+CONDITIONAL CASE — reason from these inputs, then compare with the observed repository
+The target branch is covered by an Active ruleset. Its required check exactly matches the failed check on the latest commit. None of the four case actors is on its bypass list. An approval from a Write-level reviewer is required. The pull request remains open.
+
+ACTORS
+Author — Write access; authored this pull request.
+Reviewer — Write access; a different person from the author.
+Coordinator — Triage access.
+Steward — Admin access; a different person from the author.
+
+For each actor, fill in: qualifying approval? ordinary merge permission? bypass of this failed required check? Give a reason for each answer.
+Author:
+Reviewer:
+Coordinator:
+Steward:
+
+CONCLUSION
+Why the check failed, based on the log:
+Whether the observed failure blocks this pull request, based on its merge area and applicable rule:
+Which findings are observed actions, and which are reasoned from roles and settings:
+What would change if the rule were Evaluate, Disabled, or required a differently named check:
+Evidence retained: check run; failing step; merge-area wording; applicable protection and permission findings.
+
+Independent practice: allow about 40 minutes to set up the team-style workflow in a separate training repository and repeat this review with its own evidence.
+
+Verified course plan date: 2026-11-03

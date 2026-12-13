@@ -1,0 +1,49 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 30: Guided build: Repository governance
+Resource: Exercise fixture and evidence record
+Purpose: Keep the sample regression reproducible and distinguish local test output from the hosted pull-request check.
+
+Example baseline for a Node training app; use the check already established in the automated-checks lesson. If your application uses different files, preserve its existing passing test and make the equivalent single application change.
+
+File: src/summary.js
+function summary(items) {
+  if (items.length === 0) return 'No items';
+  return items.join(', ');
+}
+module.exports = { summary };
+
+File: test/summary.test.js
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { summary } = require('../src/summary');
+test('empty summary has a visible message', () => {
+  assert.equal(summary([]), 'No items');
+});
+
+File: package.json
+{
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
+
+An existing pull-request workflow must run the repository's npm test command. If your previous lesson used another check, require that check's actual displayed job name instead. Do not add a second check solely to match this fixture.
+
+Training issue text:
+Title: Preserve empty-list message during summary refactor
+Steps: Call summary with an empty list.
+Expected: The result is exactly "No items".
+Proposed work: Refactor summary output without changing that behavior.
+
+Exercise edit on branch exercise/empty-summary: change only the empty-input return in src/summary.js from 'No items' to ''. Do not change the test or expected behavior.
+
+Observed evidence to fill in after the live run:
+- Issue number: ______
+- Local npm test result and relevant assertion: ______
+- Pull request number: ______
+- Pull request head commit identifier: ______
+- Hosted job name: ______
+- Hosted conclusion: ______
+- Hosted check-run page address: ______
+- Active protection observed, or documented plan only: ______
+- Pull request remains open; broken change not merged: ______
+
+Verified course plan date: 2026-11-03

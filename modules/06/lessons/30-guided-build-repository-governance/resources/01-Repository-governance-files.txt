@@ -1,0 +1,51 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 30: Guided build: Repository governance
+Resource: Repository governance files
+Purpose: Copy-ready issue template and an honest record of responsibilities and protection settings.
+
+File: .github/ISSUE_TEMPLATE/bug_report.md
+---
+name: Bug report
+about: Report a reproducible application problem
+labels: bug
+---
+
+## Steps to reproduce
+1.
+2.
+
+## Expected behavior
+
+
+## Actual behavior
+
+
+## Priority and impact
+Explain who is affected and why this needs attention.
+
+---
+File: .github/TEAM_WORKFLOW.md
+# Team workflow
+
+Contributors: start from main, use a short-lived branch, and propose changes through a pull request. Assignment: planned until an account and permission are recorded below.
+Reviewers: compare the change with the linked issue's acceptance check, inspect the changed files, and read the completed test result. Assignment: planned until an account and permission are recorded below.
+Administrators: manage repository access and branch rules. Assignment: record the actual repository owner or administrator below.
+
+Actual access record
+- Repository owner/account: [enter actual owner]
+- Contributor account and granted role: [enter actual account and role, or planned]
+- Reviewer account and granted role: [enter actual account and role, or planned]
+- Administrator account and granted role: [enter actual account and role, or planned]
+
+Protection record
+- Repository visibility and plan: [enter observed values]
+- Mechanism: [active repository ruleset, active branch protection rule, or documented plan]
+- Target branch: main
+- Require pull request: [active, planned, or unavailable]
+- Required check name: [copy exact name from successful run]
+- Require one approving review: [active, planned, or not configured for solo exercise]
+- Bypass list: [record actual setting]
+- Settings checked on: [enter date]
+
+A documented plan is not an active GitHub rule. A named responsibility is not granted repository access.
+
+Verified course plan date: 2026-11-03

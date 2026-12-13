@@ -1,0 +1,71 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 46: Release cycle
+Resource: Capstone release cycle commands
+Purpose: Run the established check, tag the exact tested commit, create the artifact and evidence, publish the release, and verify the downloaded artifact.
+
+# Save the command block to a Bash script and run it from the capstone repository root.
+# Hosted publication requires explicit authorization; use the offline lab for local practice.
+set -euo pipefail
+unset TESTED_COMMIT
+test -z "$(git status --porcelain --untracked-files=all)" || { echo "STOP: dirty tree"; exit 1; }
+
+git switch main
+git pull --ff-only
+git status --short --branch
+
+# Capture the commit only if the established check succeeds.
+npm test || { echo "STOP: validation failed"; exit 1; }
+test -z "$(git status --porcelain --untracked-files=all)" || { echo "STOP: validation changed tree"; exit 1; }
+TESTED_COMMIT=$(git rev-parse HEAD)
+printf 'tested_commit=%s\n' "$TESTED_COMMIT"
+git status --short
+
+# Use the approved release version.
+TAG="v1.0.0"
+test -z "$(git tag --list "$TAG")" || { echo "STOP: tag already exists"; exit 1; }
+echo "tag_available=yes"
+
+# Create and verify the annotated tag.
+git tag -a "$TAG" "$TESTED_COMMIT" -m "Capstone release $TAG"
+git rev-parse "$TAG^{commit}"
+test "$(git rev-parse "$TAG^{commit}")" = "$TESTED_COMMIT" || { echo "STOP: tag commit mismatch"; exit 1; }
+echo "tag_matches_tested_commit=yes"
+
+# Create the release artifact and checksum.
+ARTIFACT="dist/capstone-${TAG}.tar"
+CHECKSUM_FILE="dist/capstone-${TAG}.sha256"
+EVIDENCE="dist/release-evidence-${TAG}.md"
+mkdir -p dist
+git archive --format=tar --output="$ARTIFACT" "$TAG^{commit}"
+CHECKSUM=$(sha256sum "$ARTIFACT" | awk '{print $1}')
+printf '%s  %s\n' "$CHECKSUM" "$(basename "$ARTIFACT")" > "$CHECKSUM_FILE"
+( cd dist && sha256sum -c "capstone-${TAG}.sha256" )
+
+# Record release evidence using the captured values.
+printf '# Release evidence: %s\n\n- Release tag: `%s`\n- Tested commit: `%s`\n- Check: `npm test`\n- Check result: passed\n- Artifact: `%s`\n- SHA-256: `%s`\n' "$TAG" "$TAG" "$TESTED_COMMIT" "$(basename "$ARTIFACT")" "$CHECKSUM" > "$EVIDENCE"
+cat "$EVIDENCE"
+
+# Publish only this tag and verify its remote commit.
+git push origin "refs/tags/$TAG"
+REMOTE_COMMIT=$(git ls-remote origin "refs/tags/$TAG^{}" | awk '{print $1}')
+printf 'remote_commit=%s\n' "$REMOTE_COMMIT"
+test "$REMOTE_COMMIT" = "$TESTED_COMMIT" || { echo "STOP: tag commit mismatch"; exit 1; }
+echo "remote_tag_matches_tested_commit=yes"
+
+# Publish the GitHub release and attach all evidence.
+gh release create "$TAG" "$ARTIFACT" "$CHECKSUM_FILE" "$EVIDENCE" --verify-tag --title "Capstone $TAG" --notes-file "$EVIDENCE"
+
+gh release view "$TAG" --json tagName,name,assets,url --jq '{tag: .tagName, title: .name, assets: [.assets[].name], url: .url}'
+
+# Download the published assets into a new directory and verify them.
+VERIFY_DIR=$(mktemp -d)
+gh release download "$TAG" --dir "$VERIFY_DIR"
+( cd "$VERIFY_DIR" && sha256sum -c "capstone-${TAG}.sha256" )
+
+# macOS checksum equivalents:
+# CHECKSUM=$(shasum -a 256 "$ARTIFACT" | awk '{print $1}')
+# ( cd dist && shasum -a 256 -c "capstone-${TAG}.sha256" )
+
+# Windows PowerShell checksum inspection:
+# Get-FileHash -Algorithm SHA256 "dist\capstone-v1.0.0.tar"
+
+Verified course plan date: 2026-11-03

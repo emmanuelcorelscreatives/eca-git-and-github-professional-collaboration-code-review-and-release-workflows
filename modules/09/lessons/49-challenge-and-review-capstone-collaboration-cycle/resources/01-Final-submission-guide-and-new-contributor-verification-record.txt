@@ -1,0 +1,69 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 49: Challenge and review: Capstone collaboration cycle
+Resource: Final submission guide and new-contributor verification record
+Purpose: Provide a reusable scenario, evidence record, correction log, and final handover check.
+
+SCENARIO INPUT
+Repository and guide revision: __________
+Contributor's approved access: read access; no upstream push access.
+Fresh machine or fresh clone used: __________
+Forking permitted? Yes / No / Not established. Evidence: __________
+Named maintainer for blocked steps: __________
+
+FOLLOW THE GUIDE WITHOUT PRIVATE HELP
+For each stop, record the actual command or interface, not an anticipated result.
+
+1. SETUP
+Expected steps from README: __________
+Observed fresh-clone result and checked commit: __________
+Evidence location: __________
+Decision: Verified / Corrected and retested / Blocked; owner and reason: __________
+
+2. REVIEW
+Expected contribution route, reviewer, and merge decision: __________
+Observed route, pull request, substantive concern, response, and decision: __________
+Evidence location: __________
+Decision and correction: __________
+
+3. CHECK
+Expected check and revision: __________
+Observed run, conclusion, and revision; record awaiting approval separately: __________
+Evidence location: __________
+Decision and authorized owner if pending: __________
+
+4. TAG
+Expected annotated tag and tested commit: __________
+Observed tag object type and peeled commit: __________
+Evidence location: __________
+Decision and correction: __________
+
+5. ARTIFACT
+Expected release asset, checksum, and source revision: __________
+Observed downloaded asset checksum and release evidence: __________
+Evidence location: __________
+Decision and correction: __________
+
+6. RECOVERY
+Expected bad revision, corrective action, and repeated acceptance check: __________
+Observed corrective revision and run: __________
+Evidence location: __________
+Decision and correction: __________
+
+HANDOVER
+Original scenario input retained: __________
+Final README and report revisions: __________
+Verification record retained: __________
+Reason for each correction or unresolved handoff: __________
+Next improvement, with a named owner: __________
+
+SELF-REVIEW — 100 POINTS
+Core competence 25; integration 25; validation and failure handling 25; decision quality 15; handover 10. Suggested threshold: 70, plus every required course acceptance condition. Correct any unsafe access instruction, material mismatch in release evidence, or success claim lacking an observed result before submission. Allow about 40 additional minutes for the independent pass.
+
+REFERENCE CHECKS
+A permitted fork gives a read-access contributor a route to propose a pull request without upstream push permission. ([docs.github.com](https://docs.github.com/en/pull-requests/reference/pull-requests?utm_source=openai))
+Pull request authors cannot approve their own requests; required review rules determine which approvals count. ([docs.github.com](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews?apiVersion=2022-11-28&utm_source=openai))
+A forked contributor's workflow run may await approval from someone with write access. ([docs.github.com](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks?utm_source=openai))
+Required checks must apply to the revision identified in the pull request's checks area, not merely an earlier revision. ([docs.github.com](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks?apiVersion=2022-11-28&utm_source=openai))
+Git can inspect an object's type and dereference an annotated tag to its commit. ([git-scm.com](https://git-scm.com/docs/git-cat-file?utm_source=openai))
+GitHub CLI can verify an immutable release and a downloaded release asset, but not a source archive generated on download. ([docs.github.com](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verify-release-integrity?utm_source=openai))
+
+Verified course plan date: 2026-11-03

@@ -1,0 +1,52 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 44: Planning
+Resource: capstone-filter-issue-plan.txt
+Purpose: Copy-ready example descriptions for a feature issue and two bounded sub-issues; adapt the assumptions and task names to the application before posting.
+
+FEATURE ISSUE
+Title: Filter the task list by title
+
+Goal
+Let someone narrow the visible task list by typing part of a task title. Clearing the search restores the full list.
+
+Assumptions
+The application already displays a task list, and each task has a title. Confirm both in the repository before implementation.
+
+Scope
+Match titles only. Filtering changes the displayed list, not saved task data or the existing task order. Other fields, server-side search, and persistence of the search text are outside this small feature.
+
+Done when
+For tasks in this order—Buy milk, Book train, Read book—searching for book displays Book train, then Read book. Clearing the search displays all three in their original order. A search with no matches gives clear feedback without deleting tasks.
+
+SUB-ISSUE 1
+Title: Compute title matches without changing tasks
+
+Intended change
+Provide title-based matching for the displayed task list. Match a search term within a title without regard to letter case. Ignore spaces at the start and end of the search text. Keep matching tasks in their original order; do not change the underlying tasks.
+
+Repeatable checks
+Starting tasks, in order: Buy milk; Book train; Read book.
+Search: book. Expected visible matches: Book train; Read book.
+Search: two spaces, BOOK, two spaces. Expected visible matches: Book train; Read book.
+Search: spaces only. Expected visible matches: Buy milk; Book train; Read book.
+After each search, the underlying three tasks and their order remain unchanged.
+Include these checks with the matching change.
+
+Boundary
+This issue does not add a visible search field or no-match message.
+
+SUB-ISSUE 2
+Title: Add the search field and no-match feedback
+
+Intended change
+Add a field that filters the visible task list using title matches. Show a no-match message only when tasks exist but a nonblank search finds none.
+
+Repeatable checks
+With Buy milk, Book train, and Read book in that order, entering book displays Book train, then Read book. Clearing the field displays all three in order. Entering xyz displays No matching tasks and leaves the saved tasks unchanged. With no tasks in the application, retain the existing empty-list behavior rather than showing a search no-match message. Include a repeatable interface check for these states with the change.
+
+Dependency
+This issue depends on the matching behavior in Compute title matches without changing tasks. Record that relationship using the actual GitHub issues after creating them.
+
+Boundary
+This issue does not change how tasks are saved.
+
+Verified course plan date: 2026-11-03

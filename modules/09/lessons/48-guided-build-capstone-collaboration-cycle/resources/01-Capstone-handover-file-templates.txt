@@ -1,0 +1,36 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 48: Guided build: Capstone collaboration cycle
+Resource: Capstone handover file templates
+Purpose: Provide editable starting text for the repository entry point and final handover without supplying invented project evidence.
+
+README.md
+
+# <Project name>
+<One sentence describing what the application does and whom it serves.>
+
+## Start here
+Prerequisites: <tools and supported versions used by this repository>.
+Access: <where to request read or contributor access and which approved sign-in method to use>. Never paste credentials into this file.
+Get an authorized copy: <repository location and clone instruction>.
+Enter the project directory: <directory>.
+Install: <command verified against project files>.
+Test: <command verified against project files>.
+Start: <command verified against project files>.
+Find the local address: <actual documented location or startup output>.
+Stop: <actual action>.
+
+Project map: application source <path>; configuration example <path>; stage index docs/stages/README.md; decisions docs/decisions.md; release trace docs/release.md; recovery docs/recovery.md; handover docs/handover.md.
+
+---
+
+docs/handover.md
+
+# Handover
+Issue triage: <assigned person or pending assignment>; responsibility: reproduce and prioritize reports.
+Change review: <assigned person or pending assignment>; responsibility: compare changes with acceptance checks.
+Repository administration: <assigned person or pending assignment>; responsibility: maintain access and repository settings.
+Maintenance routine: <when and by whom open issues, checks, start instructions, and recovery instructions are reviewed>.
+Open issues: <actual identifiers, short description, owner or pending assignment, and next action>.
+Next improvement: <one improvement>; acceptance check: <observable behavior>.
+Remaining limits: <what the supplied checks and recovery exercise do not establish>.
+
+Verified course plan date: 2026-11-03

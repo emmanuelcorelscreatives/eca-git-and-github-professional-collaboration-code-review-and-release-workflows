@@ -1,0 +1,106 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 35: Artifacts and provenance
+Resource: Artifact provenance commands
+Purpose: Build the demonstrated npm package, record its source commit and SHA-256 checksum, and verify both records on Bash, macOS, or Windows PowerShell.
+
+Use the dependency-free input at practice/package-provenance/starter in the course repository.
+Copy it to a new disposable repository and commit the input before building.
+
+BASH ON LINUX
+
+Save this command block as a Bash script outside the disposable repository and run it from that repository root.
+
+set -euo pipefail
+status=$(git status --porcelain=v1 --untracked-files=all)
+test -z "$status" || { echo 'STOP: commit the intended clean inputs first'; exit 1; }
+test ! -e artifacts && test ! -L artifacts || { echo 'STOP: use a fresh disposable copy'; exit 1; }
+export npm_config_cache="$PWD/.npm-cache"
+SOURCE_COMMIT="$(git rev-parse --verify 'HEAD^{commit}')"
+printf '%s\n' "$SOURCE_COMMIT"
+
+node --version
+npm --version
+npm ci --offline --ignore-scripts --no-audit --no-fund
+npm test
+npm run build
+mkdir -p artifacts
+npm pack --offline --ignore-scripts --pack-destination artifacts
+
+ARTIFACT="artifacts/collaboration-app-1.4.0.tgz"
+CHECKSUM="$(sha256sum "$ARTIFACT" | cut -d ' ' -f1)"
+
+{
+  printf 'artifact=%s\n' "$ARTIFACT"
+  printf 'sha256=%s\n' "$CHECKSUM"
+  printf 'source_commit=%s\n' "$SOURCE_COMMIT"
+  printf 'build_command=%s\n' 'npm ci --offline --ignore-scripts --no-audit --no-fund && npm test && npm run build && npm pack --offline --ignore-scripts --pack-destination artifacts'
+  printf 'node=%s\n' "$(node --version)"
+  printf 'npm=%s\n' "$(npm --version)"
+} > artifacts/collaboration-app-1.4.0.build-record.txt
+
+printf '%s  %s\n' "$CHECKSUM" "$ARTIFACT" > artifacts/collaboration-app-1.4.0.sha256
+
+cat artifacts/collaboration-app-1.4.0.build-record.txt
+sha256sum -c artifacts/collaboration-app-1.4.0.sha256
+
+SOURCE_COMMIT="$(sed -n 's/^source_commit=//p' artifacts/collaboration-app-1.4.0.build-record.txt)"
+test "$SOURCE_COMMIT" = "$(git rev-parse HEAD)"
+git show --no-patch --format=fuller "$SOURCE_COMMIT"
+
+
+MACOS CHECKSUM VERIFICATION
+
+To run the Bash block on macOS, replace each sha256sum invocation with
+shasum -a 256, including the CHECKSUM assignment and verification.
+
+shasum -a 256 artifacts/collaboration-app-1.4.0.tgz
+shasum -a 256 -c artifacts/collaboration-app-1.4.0.sha256
+
+
+WINDOWS POWERSHELL
+
+Run from the repository root:
+
+# Run in a script outside the disposable repository; start in that repository root.
+$ErrorActionPreference = 'Stop'
+$status = git status --porcelain=v1 --untracked-files=all
+if ($LASTEXITCODE -ne 0 -or $status) { throw 'STOP: expected a clean Git source' }
+if (Test-Path -LiteralPath artifacts) { throw 'STOP: use a fresh disposable copy' }
+$sourceCommit = git rev-parse --verify "HEAD^{commit}"
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$env:npm_config_cache = Join-Path (Get-Location) '.npm-cache'
+
+$nodeVersion = node --version
+$npmVersion = npm --version
+npm ci --offline --ignore-scripts --no-audit --no-fund
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+npm test
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+npm run build
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+New-Item -ItemType Directory -Path artifacts -Force | Out-Null
+npm pack --offline --ignore-scripts --pack-destination artifacts
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+$artifact = "artifacts/collaboration-app-1.4.0.tgz"
+$checksum = (Get-FileHash -Algorithm SHA256 -LiteralPath $artifact).Hash.ToLowerInvariant()
+
+@(
+  "artifact=$artifact"
+  "sha256=$checksum"
+  "source_commit=$sourceCommit"
+  "build_command=npm ci --offline --ignore-scripts --no-audit --no-fund && npm test && npm run build && npm pack --offline --ignore-scripts --pack-destination artifacts"
+  "node=$nodeVersion"
+  "npm=$npmVersion"
+) | Set-Content -Encoding utf8 "artifacts/collaboration-app-1.4.0.build-record.txt"
+
+"$checksum  $artifact" | Set-Content -Encoding ascii "artifacts/collaboration-app-1.4.0.sha256"
+
+Get-Content "artifacts/collaboration-app-1.4.0.build-record.txt"
+$expected = (Select-String '^sha256=' 'artifacts/collaboration-app-1.4.0.build-record.txt').Line.Split('=')[1]
+$actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $artifact).Hash.ToLowerInvariant()
+if ($actual -ne $expected) { throw 'STOP: artifact digest mismatch' }
+'Checksum matches'
+
+git show --no-patch --format=fuller $sourceCommit
+
+Verified course plan date: 2026-11-03

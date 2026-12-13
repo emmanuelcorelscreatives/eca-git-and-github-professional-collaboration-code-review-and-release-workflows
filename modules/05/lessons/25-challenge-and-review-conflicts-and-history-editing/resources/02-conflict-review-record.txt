@@ -1,0 +1,17 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 25: Challenge and review: Conflicts and history editing
+Resource: conflict-review-record.txt
+Purpose: Record independent behavior checks, the correction, and concrete recovery evidence for each challenge run.
+
+Use two separate empty parent folders. Put a copy of setup-conflict-review.sh in each. Run A uses: bash setup-conflict-review.sh. Run B uses: bash setup-conflict-review.sh --stop-at-conflict. Enter each new conflict-review directory before running Git or Python commands.
+
+Run A — completed but flawed resolution
+Conflict fixture: Record the names of the competing branches, the saved branch, and the file changed on both sides.
+Expected behavior: Default greeting: Hello, Ada. Formal greeting: Good day, Ada. Excited greeting: Hello, Ada! Combined formal and excited greeting: Good day, Ada!
+Observed before correction: Record the result of python3 -m unittest discover -s tests -v. Copy the failing test name and the relevant error, not just the failure count.
+Correction: Record the complete corrected greeting.py and explain which line preserves formal behavior and which restores excited behavior. Rerun the tests. Check the combined case with: python3 -c 'from greeting import greet; print(greet("Ada", formal=True, excited=True))'. Record observed results.
+History evidence: Record git log --graph --oneline --decorate --all and git reflog show topic -n 6. Create a non-destructive recovery reference with: git branch rescue/from-backup backup/topic-before-rebase. Record what git show rescue/from-backup:greeting.py displays. State why that earlier file alone is not the final solution.
+
+Run B — interrupted rebase, independently
+Start in the second parent folder and run the script with --stop-at-conflict. Record git status and the conflicting greeting.py. Resolve the file so both options work. Stage it with git add greeting.py and finish with GIT_EDITOR=true git rebase --continue. Run python3 -m unittest discover -s tests -v and check the combined case. If either behavior fails, repair it before treating the result as complete. Record the resulting code, expected and observed checks, and git log --graph --oneline --decorate --all. Identify backup/topic-before-rebase or an appropriate reflog entry as your route to the original topic commit. Explain why your resolution preserves both behaviors and whether any check remains incomplete. Do not reset main or force-push a shared branch.
+
+Verified course plan date: 2026-11-03

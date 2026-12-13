@@ -1,0 +1,46 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 42: Guided build: Undo and incident recovery
+Resource: Shipping regression practice fixture
+Purpose: Create the same known-good revision, seeded regression, and later unrelated commit in a disposable local repository when the prepared training repository is unavailable. The primary lesson’s GitHub publication steps require a training repository with an origin remote.
+
+Run these commands in a POSIX shell or Git Bash. Use a disposable directory; do not run them inside an existing project. Git authorship must already be configured.
+
+mkdir shipping-recovery
+cd shipping-recovery
+git init -b main
+mkdir -p app tests
+: > app/__init__.py
+cat > app/shipping.py <<'PY'
+def shipping_fee(subtotal):
+    return 0 if subtotal >= 50 else 5
+PY
+cat > tests/test_shipping.py <<'PY'
+import unittest
+from app.shipping import shipping_fee
+
+
+class ShippingFeeTests(unittest.TestCase):
+    def test_below_threshold(self):
+        self.assertEqual(shipping_fee(49), 5)
+
+    def test_at_threshold(self):
+        self.assertEqual(shipping_fee(50), 0)
+
+    def test_above_threshold(self):
+        self.assertEqual(shipping_fee(75), 0)
+
+
+if __name__ == '__main__':
+    unittest.main()
+PY
+git add app tests
+git commit -m 'Add shipping fee and boundary tests'
+python3 -c 'from pathlib import Path; p = Path("app/shipping.py"); p.write_text(p.read_text().replace("subtotal >= 50", "subtotal >= 75"))'
+git add app/shipping.py
+git commit -m 'Raise free shipping threshold'
+printf 'Shipping practice application. Run python3 -B -m unittest discover -s tests -v to check the shipping fee.\n' > README.md
+git add README.md
+git commit -m 'Document the shipping check'
+
+At this point, main has three commits: the known-good application and tests, the threshold regression, and an unrelated documentation change. The fifty-dollar test is the repeatable check. In this local-only fixture, follow the lesson through inspection, revert, and retesting; use the prepared remote-backed training repository for the pull-request and merge steps. If you use Windows PowerShell instead of Git Bash for the lesson commands, run Python with py -3 -B and assign the candidate ID with `$badSha = git rev-list -1 main -- app/shipping.py`.
+
+Verified course plan date: 2026-11-03

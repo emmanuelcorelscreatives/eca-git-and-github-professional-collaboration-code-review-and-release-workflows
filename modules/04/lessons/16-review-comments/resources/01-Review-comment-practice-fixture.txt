@@ -1,0 +1,30 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 16: Review comments
+Resource: Review-comment practice fixture
+Purpose: Reproduce the small behavior change and prepare a specific reply to each review comment.
+
+Starting file, src/displayName.js:
+function displayName(name) {
+  return name.trim();
+}
+module.exports = { displayName };
+
+Behavioral review comment: What happens when name is missing or only spaces? Both should display Anonymous.
+Preference comment: Could we switch this string to single quotes?
+
+Add to test/displayName.test.js:
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { displayName } = require("../src/displayName");
+test("missing or blank names show the fallback", () => {
+  assert.equal(displayName(null), "Anonymous");
+  assert.equal(displayName("   "), "Anonymous");
+  assert.equal(displayName(" Ada "), "Ada");
+});
+
+Revised return line: return name?.trim() || "Anonymous";
+Run before and after the edit: node --test test/displayName.test.js
+After a passing local run, commit and push the two changed files. In the behavioral thread, state the accepted change, the checked inputs, and the observed result. In the preference thread, state whether you accept or decline the edit and why. Request another review after the substantive revision.
+
+Interface and test-runner grounding: GitHub documents where to find review conversations and how to resolve them. ([docs.github.com](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/commenting-on-a-pull-request?source=post_page---------------------------&utm_source=openai)) GitHub describes updating a pull request in response to feedback. ([docs.github.com](https://docs.github.com/en/pull-requests/concepts/resolving-reviews?utm_source=openai)) GitHub documents applying a suggested change directly when that is the appropriate choice. ([docs.github.com](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/incorporating-feedback-in-your-pull-request?utm_source=openai)) GitHub documents requesting another review after revisions. ([docs.github.com](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/requesting-a-pull-request-review?utm_source=openai)) Node.js documents its built-in test runner and the --test command. ([nodejs.org](https://nodejs.org/api/test.html?utm_source=openai))
+
+Verified course plan date: 2026-11-03

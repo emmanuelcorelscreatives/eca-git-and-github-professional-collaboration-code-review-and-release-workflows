@@ -1,0 +1,44 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 4: History inspection
+Resource: Prepare the history-inspection exercise
+Purpose: Create the two-commit practice repository used in the lesson. Run these Bash commands from a directory where a folder named history-inspection does not already exist, with Git authorship configured.
+
+mkdir history-inspection
+cd history-inspection
+git init -q
+cat > shipping.py <<'PY'
+def total_with_shipping(subtotal):
+    return subtotal + 5
+PY
+cat > test_shipping.py <<'PY'
+import unittest
+from shipping import total_with_shipping
+
+
+class ShippingTests(unittest.TestCase):
+    def test_small_order(self):
+        self.assertEqual(total_with_shipping(20), 25)
+PY
+git add shipping.py test_shipping.py
+git commit -qm 'Add flat shipping fee'
+cat > shipping.py <<'PY'
+def total_with_shipping(subtotal):
+    if subtotal >= 50:
+        return subtotal
+    return subtotal + 5
+PY
+cat > test_shipping.py <<'PY'
+import unittest
+from shipping import total_with_shipping
+
+
+class ShippingTests(unittest.TestCase):
+    def test_small_order(self):
+        self.assertEqual(total_with_shipping(20), 25)
+
+    def test_threshold_order(self):
+        self.assertEqual(total_with_shipping(50), 50)
+PY
+git add shipping.py test_shipping.py
+git commit -qm 'Waive shipping from 50 dollars'
+
+Verified course plan date: 2026-11-03

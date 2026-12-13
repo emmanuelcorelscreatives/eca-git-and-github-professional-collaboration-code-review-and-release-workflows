@@ -1,0 +1,54 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 11: Stash and worktrees
+Resource: Stash and worktree command card
+Purpose: Provides the complete demonstrated command sequence for preserving an interrupted task with either a stash or a linked worktree.
+
+STASH: SHORT INTERRUPTION
+
+# Inventory the current branch and changed paths
+git status --short --branch
+
+# Preserve tracked and untracked changes in a named stash
+git stash push --include-untracked -m "unfinished empty-state copy"
+
+# Confirm the working tree is clean and inspect the stash
+git status --short --branch
+git stash list
+
+# Switch to the interrupting task's starting branch
+git switch main
+
+# Return to the original branch and restore the newest stash
+git switch feature/empty-state
+git stash pop
+
+# Verify the restored files and confirm that a successful pop removed the entry
+git status --short --branch
+git stash list
+
+
+WORKTREE: KEEP BOTH TASKS VISIBLE
+
+# Run from the original repository while feature/empty-state remains checked out
+git worktree add -b hotfix/header ../collab-app-hotfix main
+
+# Enter and inspect the linked worktree
+cd ../collab-app-hotfix
+git status --short --branch
+
+# Inventory all attached worktrees
+git worktree list
+
+# Inspect the original task without leaving the hotfix directory
+git -C ../collab-app status --short --branch
+
+# Inspect the current hotfix worktree
+git status --short --branch
+
+# Return to the original directory
+cd ../collab-app
+git status --short --branch
+
+# After the linked worktree is clean and no longer needed
+git worktree remove ../collab-app-hotfix
+
+Verified course plan date: 2026-11-03

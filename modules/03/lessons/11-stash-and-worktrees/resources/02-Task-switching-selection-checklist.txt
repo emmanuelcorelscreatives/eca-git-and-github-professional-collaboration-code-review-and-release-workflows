@@ -1,0 +1,38 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 11: Stash and worktrees
+Resource: Task-switching selection checklist
+Purpose: Helps select a stash or worktree and verify that incomplete work remains recoverable before returning to it.
+
+BEFORE SWITCHING TASKS
+
+[ ] Run git status --short --branch.
+[ ] Confirm the current branch name.
+[ ] Account for every modified, staged, and untracked path you expect to preserve.
+
+CHOOSE A STASH WHEN
+
+[ ] The interruption should be brief.
+[ ] You need only one working directory visible.
+[ ] You are comfortable restoring the hidden changes before continuing.
+[ ] You can give the stash a descriptive message.
+[ ] You use --include-untracked when untracked files must be preserved.
+
+CHOOSE A WORKTREE WHEN
+
+[ ] Both tasks should remain visible in separate directories.
+[ ] Each task needs an independent working tree and index.
+[ ] You may move between tasks repeatedly.
+[ ] Each worktree can use its own branch.
+
+BEFORE RETURNING TO THE ORIGINAL TASK
+
+[ ] Run git stash list if you used a stash.
+[ ] Run git worktree list if you used a linked worktree.
+[ ] Check git status --short --branch in every relevant directory.
+[ ] Confirm which directory contains unfinished changes.
+[ ] Do not force-remove a linked worktree that still reports changes.
+
+REMEMBER
+
+A stash preserves a local unfinished state temporarily. A worktree keeps another branch available in a separate directory. Neither operation publishes the unfinished work to a remote repository.
+
+Verified course plan date: 2026-11-03

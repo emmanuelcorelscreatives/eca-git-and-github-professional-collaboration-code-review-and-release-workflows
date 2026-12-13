@@ -1,0 +1,21 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 37: Challenge and review: Tags and releases
+Resource: Independent release-evidence review
+Purpose: Provide a separate altered fixture and a record of expected checks, observed checks, correction, and remaining limits.
+
+Allow about 40 minutes. Start only after completing the demonstrated correction in release-audit. From inside that repository, run:
+
+cd ..
+cp -a release-audit release-audit-challenge
+cd release-audit-challenge
+sha256sum check.sh | sed 's@  check.sh$@  dist/app.txt@' > artifact.sha256
+
+Do not change the fixture yet. Record the tag name, its resolved commit, the claimed tested commit, the recorded check result and commit, the build source commit, the artifact path, and the recorded checksum. Preserve a copy of artifact.sha256 as received. For each of these commands, write down the result you expect, the result you observe, and what that result actually establishes:
+
+git rev-parse 'v1.0.0^{commit}'
+cat release-evidence.txt checks.txt build-record.txt
+git show 'v1.0.0:app.txt' | cmp - 'dist/app.txt'
+sha256sum -c artifact.sha256
+
+Decision: Is the artifact wrong, or is the checksum record wrong? Give the evidence for your choice before changing either one. Make the smallest supported correction. Rerun the source-commit comparison, byte comparison, and checksum check from the lesson. Retain the original record, the altered record, your observed results, the corrected record, and a short explanation of the correction or any unresolved limit. The goal is a release claim that another contributor can independently check.
+
+Verified course plan date: 2026-11-03

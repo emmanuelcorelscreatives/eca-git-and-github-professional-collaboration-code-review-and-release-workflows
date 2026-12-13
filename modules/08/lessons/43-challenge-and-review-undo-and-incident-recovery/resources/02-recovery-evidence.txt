@@ -1,0 +1,39 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 43: Challenge and review: Undo and incident recovery
+Resource: recovery-evidence.txt
+Purpose: Keep the exact input, observed results, published commit identities, review record, and limits of the recovery.
+
+Published recovery commit (copy the actual identifier):
+Original passing fixture and expected result:
+Original check command and observed result:
+Altered fixture, including exact whitespace characters:
+Altered fixture expected result and reason:
+Observed result before the further correction:
+Failing test command and observed failure:
+Correction branch:
+Change made and why it addresses the failure:
+Passing checks after correction; record each observed result:
+Review location or reviewer; note whether approval actually occurred:
+Further correction commit (copy the actual identifier):
+Published main commit (copy the actual identifier):
+Checks rerun at the published revision and observed results:
+Remaining uncertainty or untested inputs:
+If correction was not published, record the blocker and next safe action:
+
+To add the altered fixture in the lab, first run:
+git switch -c fix/handle-tabs origin/main
+
+Append this method inside the existing TestNormalizeHandle class, after test_outer_spaces:
+
+    def test_tabs_and_spaces(self):
+        self.assertEqual(normalize_handle("\t Ada \t"), "ada")
+
+Run python3 -m unittest -v before changing handles.py. Then change only:
+    return value.strip(" ").lower()
+to:
+    return value.strip().lower()
+
+Run python3 -m unittest -v again and inspect git diff -- handles.py test_handles.py. For an independent challenge, choose a different altered input and write its expected behavior before selecting a correction.
+
+Command and workflow references: Git documents inspection with log and diff. ([git-scm.com](https://git-scm.com/docs/git-log?utm_source=openai)) Git documents fetching remote history and publishing branch updates. ([git-scm.com](https://git-scm.com/docs/git-fetch?utm_source=openai)) Git’s user manual distinguishes a new corrective commit from rewriting public history. ([git-scm.com](https://git-scm.com/docs/user-manual?utm_source=openai)) Python documents verbose unittest discovery. ([docs.python.org](https://docs.python.org/3.11/library/unittest.html?utm_source=openai)) GitHub documents creating a pull request and reviewing its changes. ([docs.github.com](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request?utm_source=openai))
+
+Verified course plan date: 2026-11-03

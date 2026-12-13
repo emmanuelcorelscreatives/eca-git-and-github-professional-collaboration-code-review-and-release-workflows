@@ -1,0 +1,50 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 13: Challenge and review: Branches and focused commits
+Resource: Disposable two-copy branch fixture
+Purpose: Recreate both published branches, the unrelated search edit, and the export update from a second working copy.
+
+Run in a Bash-compatible terminal from a directory where branch-scope-lab does not already exist. Commands are ordered; stop if one fails.
+
+mkdir branch-scope-lab
+cd branch-scope-lab
+git init --bare --initial-branch=main origin.git
+git clone origin.git primary
+cd primary
+git config user.name 'Training Contributor'
+git config user.email 'training@example.invalid'
+mkdir src
+printf '# Training application\n' > README.md
+printf 'export function searchLabel() { return "Find"; }\n' > src/search.js
+printf 'export function exportLabel() { return "Download"; }\n' > src/export.js
+git add README.md src/search.js src/export.js
+git commit -m 'Add application starting point'
+git push -u origin main
+
+git switch -c feature/search main
+printf 'export function searchLabel() { return "Search"; }\n' > src/search.js
+printf '\nTemporary export notes.\n' >> README.md
+git add src/search.js README.md
+git commit -m 'Adjust search label and notes'
+git push -u origin feature/search
+
+git switch main
+git switch -c feature/export main
+printf 'export function exportLabel() { return "Save CSV"; }\n' > src/export.js
+git add src/export.js
+git commit -m 'Clarify export label'
+git push -u origin feature/export
+
+cd ..
+git clone origin.git second
+cd second
+git config user.name 'Training Contributor'
+git config user.email 'training@example.invalid'
+git switch --track origin/feature/export
+printf 'export function exportLabel() { return "Download CSV"; }\n' > src/export.js
+git add src/export.js
+git commit -m 'Make export format explicit'
+git push origin feature/export
+
+cd ../primary
+git fetch origin
+
+Verified course plan date: 2026-11-03

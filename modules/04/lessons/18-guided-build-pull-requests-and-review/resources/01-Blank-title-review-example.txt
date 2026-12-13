@@ -1,0 +1,42 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 18: Guided build: Pull requests and review
+Resource: Blank-title review example
+Purpose: Provide the small proposed change and test cases used in the walkthrough for an existing Stage 2 training repository.
+
+Example issue #12: A title consisting only of spaces displays Untitled. A meaningful title keeps its text exactly as entered. Replace the issue number and branch name if your training repository uses different ones.
+
+Assumed pre-change src/displayTitle.js on main:
+function displayTitle(title) {
+  return title;
+}
+module.exports = { displayTitle };
+
+Initial proposal on feature/blank-title, src/displayTitle.js:
+function displayTitle(title) {
+  return title.trim() || 'Untitled';
+}
+module.exports = { displayTitle };
+
+Initial test/displayTitle.test.js:
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { displayTitle } = require('../src/displayTitle');
+
+test('spaces-only title uses fallback', () => {
+  assert.equal(displayTitle('   '), 'Untitled');
+});
+
+test('ordinary title stays unchanged', () => {
+  assert.equal(displayTitle('Report'), 'Report');
+});
+
+Reviewer’s additional case, added to test/displayTitle.test.js after the initial review:
+test('meaningful title keeps surrounding spaces', () => {
+  assert.equal(displayTitle('  Report  '), '  Report  ');
+});
+
+Revised return statement in src/displayTitle.js:
+return title.trim() === '' ? 'Untitled' : title;
+
+These files use Node.js built-in testing and CommonJS modules. Run node --test in the repository root. Use the test run’s actual result as evidence.
+
+Verified course plan date: 2026-11-03

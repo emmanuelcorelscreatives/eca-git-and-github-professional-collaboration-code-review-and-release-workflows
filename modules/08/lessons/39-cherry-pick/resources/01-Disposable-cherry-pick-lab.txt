@@ -1,0 +1,66 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 39: Cherry-pick
+Resource: Disposable cherry-pick lab
+Purpose: Create and repeat the focused transfer, duplicate check, and conflict exercise in Git Bash.
+
+Run the setup in Git Bash, one command block at a time. Use a disposable directory and an already configured Git author identity.
+
+mkdir cherry-pick-lab
+cd cherry-pick-lab
+git init -b main
+git config core.autocrlf false
+cat > app.sh <<'EOF'
+greet() {
+  printf 'Hello, %s\n' "$1"
+}
+EOF
+git add app.sh
+git commit -m "Add greeting function"
+git branch release/1
+git branch release/conflict
+cat > app.sh <<'EOF'
+greet() {
+  printf 'Hello, %s\n' "${1:-friend}"
+}
+EOF
+git add app.sh
+git commit -m "Use a friendly default greeting"
+git switch release/1
+printf 'Release notes for maintenance.\n' > release.txt
+git add release.txt
+git commit -m "Add maintenance notes"
+
+Inspect and transfer the fix:
+
+git log --graph --oneline --decorate --all
+git show --stat main
+git show --format= main -- app.sh
+git status --short
+git cherry -v release/1 main
+git diff release/1 main -- app.sh
+git cherry-pick -x main
+git rev-parse main HEAD
+git show --format= HEAD -- app.sh
+sh -c '. ./app.sh; greet ""'
+git diff main HEAD -- app.sh
+git cherry -v release/1 main
+
+Try the separate, deliberately conflicting destination. The cherry-pick is expected to stop; run the inspection and abort commands afterward:
+
+git switch release/conflict
+git show release/conflict:app.sh
+cat > app.sh <<'EOF'
+greet() {
+  printf 'Welcome, %s\n' "${1:-guest}"
+}
+EOF
+git add app.sh
+git commit -m "Use alternate maintenance greeting"
+git cherry-pick main
+git status --short
+git diff -- app.sh
+git cherry-pick --abort
+git status --short
+
+For a clean run, the first cherry output has a plus-prefixed fix and the second has a minus-prefixed fix. The conflicting run should stop with app.sh unmerged; abort returns that branch to its alternate greeting.
+
+Verified course plan date: 2026-11-03

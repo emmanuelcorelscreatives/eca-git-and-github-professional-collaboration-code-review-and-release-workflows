@@ -1,0 +1,36 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 45: Review cycle
+Resource: Task-search example files
+Purpose: Reproducible example code and tests for the branch and review revision. Python's test discovery supports the demonstrated command. ([docs.python.org](https://docs.python.org/3/library/unittest.html?highlight=discover&utm_source=openai))
+
+Initial tasks.py:
+
+def find_tasks(tasks, query):
+    needle = query.casefold()
+    return [task for task in tasks if needle in task.casefold()]
+
+Initial tests/test_tasks.py:
+
+from unittest import TestCase
+from tasks import find_tasks
+
+
+class FindTasksTests(TestCase):
+    def test_case_insensitive(self):
+        self.assertEqual(find_tasks(["Pay rent", "Call team"], "RENT"), ["Pay rent"])
+
+    def test_empty_query_returns_all(self):
+        tasks = ["Pay rent", "Call team"]
+        self.assertEqual(find_tasks(tasks, ""), tasks)
+
+Review revision: add this method inside FindTasksTests:
+
+    def test_surrounding_spaces(self):
+        self.assertEqual(find_tasks(["Pay rent", "Call team"], "  RENT "), ["Pay rent"])
+
+Then replace the needle assignment in tasks.py with:
+
+    needle = query.strip().casefold()
+
+Run from the repository root: python -m unittest discover -s tests -v
+
+Verified course plan date: 2026-11-03

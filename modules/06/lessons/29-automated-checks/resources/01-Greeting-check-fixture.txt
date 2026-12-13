@@ -1,0 +1,70 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 29: Automated checks
+Resource: Greeting check fixture
+Purpose: Complete application, test, workflow and reproducible commands for the demonstrated check.
+
+Create these files in the training repository. Run commands from its root.
+
+greeting.py
+-----------
+def greeting(name):
+    return f"Welcome, {name}!"
+
+tests/test_greeting.py
+----------------------
+import unittest
+from greeting import greeting
+
+class GreetingTests(unittest.TestCase):
+    def test_welcome_name(self):
+        self.assertEqual(greeting("Ada"), "Welcome, Ada!")
+
+.github/workflows/test.yml
+--------------------------
+name: Greeting test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Run unit test
+        run: python -m unittest discover -s tests -v
+
+Append to the existing README.md:
+
+## Testing
+
+From the repository root, run `python -m unittest discover -s tests -v`.
+The greeting test checks that `greeting.py` returns `Welcome, Ada!` for Ada.
+
+Passing fixture: use greeting.py exactly as shown above.
+Failing fixture: leave the test unchanged and replace the return line in greeting.py with:
+    return f"Welcome {name}!"
+Restore the original return line to correct the failure.
+
+Commands for the demonstration:
+git status --short
+git switch -c check-demo
+python -m unittest discover -s tests -v
+git add greeting.py tests/test_greeting.py .github/workflows/test.yml README.md
+git commit -m "Add greeting test check"
+git push -u origin check-demo
+# After changing the return line to the failing fixture:
+python -m unittest discover -s tests -v
+git add greeting.py
+git commit -m "Demonstrate failing greeting check"
+git push
+# After restoring the passing return line:
+python -m unittest discover -s tests -v
+git add greeting.py
+git commit -m "Restore greeting behavior"
+git push
+
+Python documents test discovery and its `-s` and `-v` options. ([docs.python.org](https://docs.python.org/3.12/library/unittest.html?utm_source=openai)) GitHub documents push and pull-request workflow triggers. ([docs.github.com](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow?utm_source=openai)) The official checkout and setup-python projects document the action versions and Python selection used here. ([github.com](https://github.com/actions/checkout?utm_source=openai)) GitHub documents the `ubuntu-24.04` runner label and how to inspect job logs. ([docs.github.com](https://docs.github.com/en/actions/reference/runners/github-hosted-runners?utm_source=openai)) For repositories with applicable rulesets, GitHub documents required status checks and plan availability. ([docs.github.com](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets?utm_source=openai))
+
+Verified course plan date: 2026-11-03

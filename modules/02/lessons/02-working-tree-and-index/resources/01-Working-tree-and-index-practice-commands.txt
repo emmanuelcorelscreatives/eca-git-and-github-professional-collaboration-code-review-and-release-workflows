@@ -1,0 +1,83 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 2: Working tree and index
+Resource: Working tree and index practice commands
+Purpose: Repeat the lesson checkpoints and classify unstaged, staged, partly staged, and committed content.
+
+STARTING FILE: src/message.js
+
+export function message() {
+  return "Ready";
+}
+
+CHECK THE CLEAN REPOSITORY
+
+git status --short
+
+Expected classification: no pending changes when no file entries appear.
+
+CREATE AN UNSTAGED EDIT
+
+Replace:
+  return "Ready";
+
+With:
+  return "Ready to collaborate";
+
+Then run:
+
+git status --short
+git diff -- src/message.js
+git diff --staged -- src/message.js
+
+Classification:
+ M src/message.js = unstaged working-tree change
+Plain git diff = exact unstaged content
+git diff --staged = no output
+
+STAGE THE CURRENT FILE CONTENT
+
+git add src/message.js
+git status --short
+git diff -- src/message.js
+git diff --staged -- src/message.js
+
+Classification:
+M  src/message.js = staged index change
+Plain git diff = no output
+git diff --staged = content selected for the next commit
+
+CREATE A PARTLY STAGED FILE
+
+Add this line after the function without running git add again:
+
+export const mode = "training";
+
+Then run:
+
+git status --short
+git diff -- src/message.js
+git diff --staged -- src/message.js
+
+Classification:
+MM src/message.js = staged content and additional unstaged content
+Plain git diff = the training mode line
+git diff --staged = the message replacement
+
+COMMIT ONLY THE INDEXED CONTENT
+
+git commit -m "Update ready message"
+git status --short
+git diff --staged -- src/message.js
+git diff -- src/message.js
+
+Final classification:
+The message replacement is committed.
+The index matches the latest commit, so git diff --staged has no output.
+The training mode line remains unstaged, so short status reports " M src/message.js" and plain git diff displays that line.
+
+SHORT STATUS KEY
+
+" M path" = working tree modified; unstaged
+"M  path" = index modified; staged
+"MM path" = staged content plus another unstaged edit
+
+Verified course plan date: 2026-11-03

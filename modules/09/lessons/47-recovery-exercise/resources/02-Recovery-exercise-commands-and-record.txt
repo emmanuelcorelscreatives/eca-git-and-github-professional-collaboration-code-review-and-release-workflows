@@ -1,0 +1,57 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 47: Recovery exercise
+Resource: Recovery exercise commands and record
+Purpose: Reproduce the simulated failure, make a shared-history-safe correction, and document the check performed on the corrected state.
+
+Starting in capstone-recovery-sim, inspect the release:
+
+git status --short
+git show v0.1.0:checkout.py
+git show v0.1.0:tests/test_checkout.py
+
+Create the recovery branch and acceptance test:
+
+git switch -c recovery/paid-shipping
+cat > tests/test_paid_shipping.py <<'EOF'
+import unittest
+from checkout import total
+
+class PaidShippingTests(unittest.TestCase):
+    def test_paid_shipping(self):
+        self.assertEqual(total(10, 3), 13)
+EOF
+python3 -m unittest discover -s tests -v
+echo $?
+
+Read and retain the actual failed-test output. Commit the test before reverting so Git has a clean working tree:
+
+git add tests/test_paid_shipping.py
+git commit -m "Test paid shipping in checkout total"
+git status --short
+git revert --no-edit v0.1.0
+git log -3 --oneline --decorate
+git show HEAD:checkout.py
+
+Repeat the acceptance check on the corrected branch. Run the exit-status command immediately after the test command:
+
+python3 -m unittest discover -s tests -v
+echo $?
+
+git rev-parse 'v0.1.0^{commit}'
+git rev-parse HEAD
+
+Create RECOVERY.md after reading your outputs. Fill in actual commit IDs and results rather than treating the prompts below as observed facts:
+
+Simulation: local checkout release v0.1.0; no live deployment.
+Reported behavior: subtotal 10 plus shipping 3 does not total 13.
+Initial acceptance check: python3 -m unittest discover -s tests -v
+Initial observed failure and exit status: [copy the relevant test name, failure, and status]
+Released source commit: [output of git rev-parse 'v0.1.0^{commit}']
+Decision: revert the faulty release commit in a new commit; retain shared history and leave v0.1.0 on its original commit.
+Corrective commit: [output of git rev-parse HEAD, taken immediately after the revert]
+Repeated acceptance check: python3 -m unittest discover -s tests -v
+Repeated observed result and exit status: [copy what your corrected-branch run showed]
+Scope: local simulated recovery evidence; no deployment claim.
+
+If the repeated check still fails, record that failure, investigate it, and rerun the check after correcting the state. Once the record reflects what you observed, use git add RECOVERY.md and git commit -m "Document simulated release recovery" if you want the record retained on the exercise branch.
+
+Verified course plan date: 2026-11-03

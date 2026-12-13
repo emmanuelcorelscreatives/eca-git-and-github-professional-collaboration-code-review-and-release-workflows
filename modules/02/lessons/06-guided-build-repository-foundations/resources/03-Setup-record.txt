@@ -1,0 +1,21 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 6: Guided build: Repository foundations
+Resource: Setup record
+Purpose: Capture observed setup evidence outside the repository for use in the next stage.
+
+Save this completed record in your course notes, outside training-repo. Enter observations from your own terminal rather than copying an example result.
+
+Repository folder: ____________________
+Date checked: ____________________
+Python version (`python3 --version`): ____________________
+Git version (`git --version`): ____________________
+Application command: `python3 app.py`
+Application output observed: ____________________
+Test command: `python3 -m unittest discover -s tests -v`
+Test result observed, including test count: ____________________
+Files inspected in the staged diff: ____________________
+Commit identifier (`git rev-parse HEAD`): ____________________
+Files shown in the committed summary (`git show --stat --oneline HEAD`): ____________________
+Output from final `git status --short` (write 'no output' only if that is what you observed): ____________________
+Notes needed to reproduce the setup: ____________________
+
+Verified course plan date: 2026-11-03

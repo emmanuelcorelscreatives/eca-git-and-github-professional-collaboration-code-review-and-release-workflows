@@ -1,0 +1,62 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 36: Guided build: Tags and releases
+Resource: Release command sequence
+Purpose: Provide copyable Ubuntu commands for the demonstrated source-archive release, with explicit points requiring real repository values.
+
+# Save this command block as a Bash script; do not continue past a failed command.
+# Hosted publication requires authorization. Use the offline lab for local-only practice.
+set -euo pipefail
+# Run inside your authenticated training repository. Use v1.0.0 only if unused.
+test -z "$(git status --porcelain --untracked-files=all)" || { echo "STOP: dirty tree"; exit 1; }
+git status --porcelain
+git switch main
+git pull --ff-only origin main
+COMMIT=$(git rev-parse HEAD)
+printf '%s\n' "$COMMIT"
+read -r -p 'Merged pull request number: ' PR
+gh pr view "$PR" --web
+gh pr checks "$PR"
+test "$COMMIT" = "$(gh pr view "$PR" --json mergeCommit --jq '.mergeCommit.oid')" || { echo 'Stop: pull request merge commit differs from HEAD'; exit 1; }
+gh run list --commit "$COMMIT" --json databaseId,headSha,status,conclusion,url
+# Read the actual reviews and validation. Stop unless the required evidence passes for this commit.
+git tag -l v1.0.0
+git ls-remote --tags origin v1.0.0
+# Stop or choose an appropriate unused version if either tag search finds v1.0.0.
+git tag -a v1.0.0 -m 'Release v1.0.0' "$COMMIT"
+git show --no-patch v1.0.0
+test "$COMMIT" = "$(git rev-parse "v1.0.0^{}")" || { echo 'Stop: tag points elsewhere'; exit 1; }
+mkdir -p dist
+git archive --format=tar.gz --prefix=release-v1.0.0/ -o dist/release-v1.0.0.tar.gz v1.0.0
+tar -tzf dist/release-v1.0.0.tar.gz
+nano release-notes.md
+# Describe actual user-visible change, setup or migration considerations, PR, validation, and source archive.
+(cd dist && sha256sum release-v1.0.0.tar.gz > SHA256SUMS)
+nano dist/release-evidence.txt
+# Fill the evidence fields from actual results; suggested keys:
+# tag=v1.0.0
+# source_commit=<full COMMIT value>
+# reviewed_pr=<actual PR number>
+# validation=<actual run ID and result, or local test command and result>
+# build_command=git archive --format=tar.gz --prefix=release-v1.0.0/ -o dist/release-v1.0.0.tar.gz v1.0.0
+# os=<output of uname -s>
+# architecture=<output of uname -m>
+# git_version=<output of git --version>
+(cd dist && sha256sum -c SHA256SUMS)
+cat release-notes.md
+cat dist/release-evidence.txt
+# Compare the evidence values with COMMIT and your observed validation before publishing.
+git push origin v1.0.0
+git ls-remote origin "refs/tags/v1.0.0^{}"
+# Compare the returned remote commit with COMMIT.
+gh release create v1.0.0 dist/release-v1.0.0.tar.gz dist/SHA256SUMS dist/release-evidence.txt --verify-tag --title 'v1.0.0' --notes-file release-notes.md
+gh release view v1.0.0 --web
+mkdir -p verify
+gh release download v1.0.0 --dir verify
+(cd verify && sha256sum -c SHA256SUMS)
+cat verify/release-evidence.txt
+gzip -dc verify/release-v1.0.0.tar.gz > verify/archive-inspection.tar
+ARCHIVE_COMMIT=$(git get-tar-commit-id < verify/archive-inspection.tar)
+printf '%s\n' "$ARCHIVE_COMMIT"
+test "$ARCHIVE_COMMIT" = "$(git rev-parse "v1.0.0^{}")" && printf 'Archive commit matches tag\n'
+# Independently compare the evidence record's source_commit with that same peeled tag commit. If using supplied files instead of publication, mark the exercise record simulated and verify those files without claiming a live download.
+
+Verified course plan date: 2026-11-03

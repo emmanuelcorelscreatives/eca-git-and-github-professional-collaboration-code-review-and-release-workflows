@@ -1,0 +1,13 @@
+{
+  "name": "collaboration-app",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Offline course packaging fixture; not a registry release",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "files": ["dist/"],
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs"
+  }
+}

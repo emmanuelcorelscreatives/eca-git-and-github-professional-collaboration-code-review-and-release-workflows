@@ -1,0 +1,31 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 48: Guided build: Capstone collaboration cycle
+Resource: Release and recovery trace
+Purpose: Make the released artifact and a published correction understandable from the repository record.
+
+docs/release.md — complete one section for each actual release:
+Version and annotated tag: <values>.
+Tagged source commit: <commit obtained from the tag>.
+Tested source commit and check run: <commit and actual run location>.
+Comparison: <whether tagged and tested commits agree; explain any difference>.
+Release notes and published release location: <actual locations>.
+Artifact filename: <actual filename>.
+Recorded SHA-256 checksum: <digest calculated from that artifact>.
+Checksum comparison: <result of comparing the artifact with the recorded digest>.
+Relevant migration action: <action or none>.
+
+At the repository root, for the example tag and artifact ONLY if they exist:
+git show --no-patch v1.0.0
+git rev-parse 'v1.0.0^{commit}'
+sha256sum dist/task-board-1.0.0.tgz
+Substitute the project's real tag and artifact path otherwise. Record output from execution, not a sample hash.
+
+docs/recovery.md:
+Affected release: <actual version and tag>.
+Symptom and failing acceptance check: <observed behavior, command, revision, result location>.
+Evidence used to locate the bad change: <actual record>.
+Published correction: <pull request, resulting commit, and corrective release if one exists>.
+Repeat the acceptance check: <exact command or action, required setup, revision, and result location>.
+If it fails again: preserve the failure and revision, open an issue, and investigate before claiming recovery.
+Remaining limit: <what the repeated check cannot establish>.
+
+Verified course plan date: 2026-11-03

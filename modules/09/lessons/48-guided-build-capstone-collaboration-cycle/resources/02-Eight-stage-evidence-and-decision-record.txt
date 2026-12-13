@@ -1,0 +1,23 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 48: Guided build: Capstone collaboration cycle
+Resource: Eight-stage evidence and decision record
+Purpose: Keep stage outcomes, failed checks, and team decisions attached to the revisions that produced them.
+
+Create docs/stages/README.md with links to these records, in order: 01-foundations.md; 02-branches.md; 03-review.md; 04-conflicts.md; 05-governance.md; 06-release.md; 07-recovery.md; 08-capstone.md.
+
+For EACH numbered record, fill in:
+Intended outcome: <what this stage delivered>.
+Issue or change: <actual identifier or repository path>.
+Positive check: <command or check name>; revision: <actual commit>; observed result: <actual result>; result location: <where to inspect it>.
+Negative check: <failure the check should detect>; revision: <actual commit or prepared input>; observed result: <actual result>; result location: <where to inspect it>.
+Decision or correction: <what changed after the evidence was read>.
+
+Create docs/decisions.md. For EACH significant decision, record:
+Choice: <decision>.
+Reason: <which problem or acceptance check it addresses>.
+Alternative: <plausible choice not taken>.
+Reconsider if: <observable condition>.
+Trace: issue <identifier>; pull request <identifier>; review revision <commit>; merged revision <commit>; check run <location>; release tag <tag if applicable>; artifact <filename if applicable>.
+
+Use 'Not applicable — <reason>' when a field genuinely does not apply. Do not turn an unrun check into a passing result.
+
+Verified course plan date: 2026-11-03

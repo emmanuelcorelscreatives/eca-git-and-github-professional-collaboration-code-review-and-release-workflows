@@ -1,0 +1,35 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 5: Ignore and secret hygiene
+Resource: Ignore-rule practice commands
+Purpose: Repeat the generated-file exercise in a disposable local Git repository using Git Bash or another compatible shell.
+
+Use an existing disposable repository with a clean working tree, no remote, and no existing build/ contents. These commands create and commit an intentionally tracked sample before adding the rule:
+mkdir -p build
+printf 'generated preview\n' > build/preview.txt
+git status --short
+git add build/preview.txt
+git commit -m "Add example output"
+# Preserve any existing ignore rules; the leading newline separates a final line.
+printf '\nbuild/\n' >> .gitignore
+printf 'updated preview\n' > build/preview.txt
+git status --short
+git rm --cached build/preview.txt
+git add .gitignore
+git status --short --ignored
+git commit -m "Ignore generated build output"
+git status --short --ignored
+git check-ignore -v build/preview.txt
+printf 'another generated preview\n' > build/extra.txt
+git status --short
+git check-ignore -v build/extra.txt
+
+History exercise, in that same disposable repository only; the value below is fictional:
+printf 'DEMO_TOKEN=NOT_A_REAL_TOKEN\n' > .env.demo
+git add .env.demo
+git commit -m "Add fictional secret example"
+git rm .env.demo
+git commit -m "Delete fictional secret example"
+git status --short
+git log --oneline -- .env.demo
+git show HEAD~1:.env.demo
+
+Verified course plan date: 2026-11-03

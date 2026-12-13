@@ -1,0 +1,36 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 26: Protected changes
+Resource: Change-protection agreement and verification worksheet
+Purpose: Record the intended review rule, its actual enforcement status, and the decision for a proposed merge.
+
+Repository: ____________________
+Default branch observed in GitHub: ____________________
+Repository visibility: public / private / other: __________
+Can I edit repository rules here? yes / no / not checked
+
+Proposed rule
+Target: default branch
+Requirement: changes enter through a pull request
+Required approving reviews: 1
+Intended bypass entries: none
+
+Choose ONE status after checking the repository:
+[ ] ACTIVE RULE VERIFIED. I reopened the saved ruleset, checked its Active status, its default-branch target, its pull-request and one-approval requirements, and its bypass list.
+[ ] DOCUMENTED TEAM AGREEMENT — NOT ENFORCED BY GITHUB. The team follows the proposed rule, but this document does not block pushes or merges.
+[ ] SIMULATED DECISION ONLY. No rule or agreement has been put into effect; I am practising the decision below.
+
+For a documented agreement, suggested file: docs/change-protection.md
+Suggested content:
+Status: DOCUMENTED TEAM AGREEMENT — NOT ENFORCED BY GITHUB
+Target: default branch
+Propose changes through a pull request.
+Obtain one approving review before merging.
+Before merging, check these conditions; record the reason for any exception.
+
+Decision practice
+Case A: A pull request targets the default branch and has zero approvals. Decision: wait for an approving review. An applicable active rule should block an ordinary merge; an agreement requires the team to decline it.
+Case B: A pull request targets the default branch and has one approval. Decision: this approval count is met; check any other applicable rules before merging.
+
+Existing rules or exceptions to investigate: ____________________
+Evidence checked and date: ____________________
+
+Verified course plan date: 2026-11-03

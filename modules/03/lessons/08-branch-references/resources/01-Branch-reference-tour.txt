@@ -1,0 +1,25 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 8: Branch references
+Resource: Branch reference tour
+Purpose: Repeat the local pointer-movement demonstration in a clean training repository.
+
+Use a clean working tree and an unused branch name. Run from the training repository root in a macOS or Linux shell, or Git Bash on Windows.
+
+git status --short --branch
+git branch --show-current
+git log -1 --oneline --decorate
+git switch -c branch-reference-tour
+git branch -v
+printf 'Branch reference demo\n' > branch-reference-demo.txt
+git status --short --branch
+git add -- branch-reference-demo.txt
+git commit -m 'Add branch reference demo file'
+git log --all --oneline --decorate --graph -6
+git ls-tree -r --name-only HEAD
+git switch -
+git ls-tree -r --name-only HEAD
+git ls-tree -r --name-only branch-reference-tour
+git branch -v
+
+Compare the two branch names before and after the commit. The starting branch stays at its original commit; branch-reference-tour advances. The demonstration file is recorded only in the newer commit.
+
+Verified course plan date: 2026-11-03

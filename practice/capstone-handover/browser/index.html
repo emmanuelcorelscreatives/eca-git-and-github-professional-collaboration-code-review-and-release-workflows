@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline task list</title>
+<main>
+  <h1>Task list</h1>
+  <label for="query">Filter by title</label>
+  <input id="query" type="search" autocomplete="off">
+  <button id="clear" type="button">Clear search</button>
+  <p id="feedback" role="status"></p>
+  <ul id="tasks" aria-label="Visible tasks"></ul>
+  <label><input id="empty" type="checkbox"> Use empty practice fixture</label>
+</main>
+<script src="task-list.js" defer></script>
+</html>

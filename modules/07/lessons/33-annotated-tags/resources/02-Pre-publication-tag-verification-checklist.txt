@@ -1,0 +1,18 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 33: Annotated tags
+Resource: Pre-publication tag verification checklist
+Purpose: Help a contributor confirm an annotated tag and its exact commit target before publishing it.
+
+Annotated tag verification checklist
+
+[ ] The working tree is in the expected state.
+[ ] The reviewed release commit has been identified by its full object ID.
+[ ] The intended commit object ID was recorded before creating the tag.
+[ ] The proposed tag name did not already exist locally.
+[ ] The tag was created with an annotation message and an explicit commit argument.
+[ ] "git cat-file -t <tag>" reports "tag".
+[ ] "git show --no-patch <tag>" displays the expected annotation and commit information.
+[ ] "git rev-parse '<tag>^{commit}'" resolves successfully.
+[ ] The resolved target commit ID exactly matches the recorded intended commit ID.
+[ ] Publication remains paused if the two complete commit IDs differ.
+
+Verified course plan date: 2026-11-03

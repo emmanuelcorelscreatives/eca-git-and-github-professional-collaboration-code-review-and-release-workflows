@@ -1,0 +1,18 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 15: Reviewable descriptions
+Resource: Pull-request description worksheet
+Purpose: Draft a description from the actual issue, diff, and observed checks. GitHub supports a title and description on the pull-request form, while its changed-files view lets you compare the proposed change with your claims. ([docs.github.com](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request?utm_source=openai))
+
+Title: [Specific user-visible change]
+Related issue: [Existing issue reference]
+Before: [Observable behavior before the change]
+After: [Observable behavior proposed by this branch]
+Behavior to preserve: [What should still work]
+Approach: [One or two sentences connecting the diff to the behavior]
+Risk: [Specific possible regression or uncertainty]
+Validation performed: [For each completed check, record the input or command and the result actually observed]
+Validation not performed: [Name outstanding checks plainly]
+Review focus: [The relevant changed area and the question a reviewer should consider]
+
+Before posting, compare every claim with the actual diff. Do not turn a planned check into a reported pass. GitHub’s guidance recommends giving reviewers the problem, approach, result, and areas needing special attention; automated check details, when configured, can be inspected separately. ([docs.github.com](https://docs.github.com/en/pull-requests/concepts/helping-others-review-your-changes?utm_source=openai))
+
+Verified course plan date: 2026-11-03

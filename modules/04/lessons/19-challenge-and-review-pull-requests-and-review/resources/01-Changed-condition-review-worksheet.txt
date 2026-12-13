@@ -1,0 +1,38 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 19: Challenge and review: Pull requests and review
+Resource: Changed-condition review worksheet
+Purpose: Record the issue change, the proposed behavior, fresh checks, correction, and independent review decision.
+
+DEMONSTRATION INPUT
+Original condition: An empty label displays "Untitled".
+Updated condition: An empty or whitespace-only label displays "Untitled". A nonblank label remains exactly as entered, including surrounding spaces.
+Prepared proposed function in app/labels.py:
+def display_label(value: str) -> str:
+    return value if value else "Untitled"
+
+Add these cases to the existing unittest.TestCase in tests/test_labels.py:
+def test_whitespace_only(self):
+    self.assertEqual("Untitled", display_label("   "))
+
+def test_preserves_nonblank_spacing(self):
+    self.assertEqual("  Urgent  ", display_label("  Urgent  "))
+
+Run from the repository root:
+python3 -m unittest discover -s tests -v
+Windows: py -3 -m unittest discover -s tests -v
+
+REVIEW RECORD — fill from your own pull request and run
+Issue wording and changed condition: ____________________
+Pull request and feature branch: ____________________
+Relevant earlier review comment or decision: ____________________
+Final proposed diff: ____________________
+Input: "   " | Expected: "Untitled" | Observed before correction: ______ | Observed after correction: ______
+Input: "  Urgent  " | Expected: "  Urgent  " | Observed after correction: ______
+Test command, number of tests, and actual result: ____________________
+Latest hosted check status, if present: ____________________
+Reason for the correction or any remaining limit: ____________________
+Fresh independent review decision and reason: ____________________
+
+INDEPENDENT PRACTICE — allow about 40 additional minutes
+Altered condition: Empty and whitespace-only labels still display "Untitled", but nonblank labels must have surrounding whitespace removed. First identify where the current complete pull-request diff disagrees. Update the expected result for "  Urgent  " to "Urgent", correct the implementation, rerun the full tests, inspect the complete diff and latest checks, and record a fresh review decision. A separate clone is useful for independent inspection; approval requires a reviewer account other than the pull-request author's.
+
+Verified course plan date: 2026-11-03

@@ -1,0 +1,12 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 28: Issue templates and labels
+Resource: Issue label rules
+Purpose: A small, consistent scheme for categorizing and prioritizing incoming reports.
+
+bug — Unexpected application behavior. Apply automatically through the bug report form; create it first if absent.
+priority:high — Core use is blocked and no reasonable workaround is available.
+priority:normal — Reproducible problem; work can continue.
+needs-info — Reproduction details are missing or unclear. Ask a specific follow-up question and remove this label when the details arrive.
+
+After reading a report, apply at most one priority label. Do not infer priority solely from the fact that a report is a bug.
+
+Verified course plan date: 2026-11-03

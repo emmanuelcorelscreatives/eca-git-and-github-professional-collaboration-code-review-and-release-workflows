@@ -1,0 +1,94 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 6: Guided build: Repository foundations
+Resource: Starter files and build commands
+Purpose: Provide the complete small application, test, ignore rules, README, and commands used in the demonstration.
+
+Run in a terminal from the parent directory of a new training-repo folder. Stop and choose another empty folder if training-repo already exists.
+
+mkdir training-repo
+cd training-repo
+git init -b main
+mkdir tests
+
+cat > app.py <<'PY'
+def render_tasks(tasks):
+    if not tasks:
+        return "No tasks yet."
+    return "\n".join(f"- {task}" for task in tasks)
+
+
+if __name__ == "__main__":
+    print(render_tasks([]))
+PY
+
+cat > tests/test_app.py <<'PY'
+import unittest
+
+from app import render_tasks
+
+
+class RenderTasksTests(unittest.TestCase):
+    def test_empty_list(self):
+        self.assertEqual(render_tasks([]), "No tasks yet.")
+
+    def test_one_task(self):
+        self.assertEqual(render_tasks(["Write docs"]), "- Write docs")
+
+
+if __name__ == "__main__":
+    unittest.main()
+PY
+
+cat > .gitignore <<'EOF'
+__pycache__/
+*.py[cod]
+.venv/
+EOF
+
+cat > README.md <<'EOF'
+# Task List training app
+
+A small Python command-line app for practising Git collaboration. This starter version prints an empty task list. Its tests also cover how a supplied task is displayed.
+
+## Prerequisites
+
+- Python 3, available as `python3` in a terminal.
+- Git for working on the repository.
+- No third-party Python packages.
+
+## Run
+
+From the repository root:
+
+```sh
+python3 app.py
+```
+
+Expected output: `No tasks yet.`
+
+## Check
+
+From the repository root:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+Both tests should pass. On Windows, use `py -3` in place of `python3` in the run and check commands.
+EOF
+
+python3 app.py
+python3 -m unittest discover -s tests -v
+git status --short
+git add .gitignore README.md app.py tests/test_app.py
+git status
+git diff --cached --stat
+git diff --cached
+
+Only after the application, tests, and staged contents check out:
+
+git commit -m "Add runnable Task List baseline"
+git show --stat --oneline HEAD
+git status --short
+git rev-parse HEAD
+
+Verified course plan date: 2026-11-03

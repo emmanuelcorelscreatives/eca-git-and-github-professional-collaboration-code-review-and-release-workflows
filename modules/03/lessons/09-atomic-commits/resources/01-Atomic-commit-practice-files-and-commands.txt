@@ -1,0 +1,47 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 9: Atomic commits
+Resource: Atomic commit practice files and commands
+Purpose: Provide the exact helper, test, unrelated note, and commands used in the demonstration.
+
+In the JavaScript training repository, create these files with an editor.
+
+src/format-label.cjs
+function formatLabel(value) {
+  return value.trim().replace(/\s+/g, ' ');
+}
+
+module.exports = { formatLabel };
+
+test/format-label.test.cjs
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { formatLabel } = require('../src/format-label.cjs');
+
+test('normalizes padded labels', () => {
+  assert.equal(formatLabel('  Launch   report  '), 'Launch report');
+});
+
+test('preserves tidy labels', () => {
+  assert.equal(formatLabel('Status'), 'Status');
+});
+
+test('returns an empty label for spaces', () => {
+  assert.equal(formatLabel('   '), '');
+});
+
+meeting-notes.txt
+Discuss theme colors.
+
+Run from the repository root:
+git status --short
+node --test test/format-label.test.cjs
+git add -- src/format-label.cjs test/format-label.test.cjs
+git status --short
+git diff --cached
+git diff --cached --check
+git commit -m "Normalize whitespace in display labels" -m "Collapse pasted spacing consistently; test padded, unchanged, and blank labels."
+git show --stat --oneline HEAD
+git status --short
+
+Before committing, confirm that the test passes and the staged diff contains only the helper and its test. After committing, meeting-notes.txt should remain untracked.
+
+Verified course plan date: 2026-11-03

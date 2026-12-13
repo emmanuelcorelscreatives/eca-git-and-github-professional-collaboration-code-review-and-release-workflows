@@ -1,0 +1,26 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 36: Guided build: Tags and releases
+Resource: Release preparation and verification worksheet
+Purpose: Keep the review, validation, tag, artifact, and downloaded-file checks tied to one real release.
+
+Version: __________
+Merged pull request number and location: __________
+Approval observed: __________
+Required pull-request checks observed: __________
+Selected full commit ID: __________
+Workflow run ID, status, conclusion, and commit ID, or documented local test command and actual result: __________
+Annotated tag and peeled commit ID: __________
+Source archive filename: __________
+Archive contents inspected: __________
+SHA256SUMS entry: __________
+Release notes checked against merged change: __________
+Build command: __________
+Operating system and architecture: __________
+Git version: __________
+Remote peeled tag commit ID: __________
+Publication location, or clearly marked simulated fixture: __________
+Downloaded checksum check result: __________
+Downloaded archive embedded commit ID: __________
+Evidence record source_commit compared with tag: __________
+Stop before publishing if the selected commit lacks its required approval or passing validation, if the version is already used, or if the local records disagree. For a source archive, do not describe it as a compiled binary.
+
+Verified course plan date: 2026-11-03

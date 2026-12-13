@@ -1,0 +1,54 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 13: Challenge and review: Branches and focused commits
+Resource: Branch-scope review record
+Purpose: Retain expected and observed diff and graph checks, both branch results, and the reasons for each correction.
+
+Fixture location: __________   Review date: __________
+
+BEFORE CORRECTION
+1. Expected search proposal against main: src/search.js only. Expected altered input: an additional README.md edit.
+Run: git diff --stat main...feature/search
+Run: git diff main...feature/search
+Observed files and relevant lines: __________
+
+2. Expected local export proposal against main: src/export.js only. Expected second-copy update: origin/feature/export is one commit beyond local feature/export after fetch.
+Run: git diff --stat main...feature/export
+Run: git diff feature/export origin/feature/export -- src/export.js
+Run: git log --graph --decorate --oneline --all
+Observed diff and graph; record actual identifiers: __________
+
+CORRECTION
+3. Preserve the search-label change. Restore README.md from main, inspect it, commit the correction, and push:
+git switch feature/search
+git restore --source=main -- README.md
+git diff -- README.md
+git add README.md
+git diff --cached -- README.md
+git commit -m 'Restore README outside search scope'
+git push origin feature/search
+Reason for correction and for keeping the published commit in history: __________
+
+4. Bring local export up to the published update only if the working tree is clean and a fast-forward is possible:
+git switch feature/export
+git status --short
+git merge --ff-only origin/feature/export
+Observed result, or reason for stopping if it fails: __________
+
+AFTER CORRECTION
+5. Expected scope checks: no output and success from each of the first two commands; the intended-file commands show a search-label change on search and an export-label change on export.
+git diff --exit-code main...feature/search -- README.md src/export.js
+git diff --exit-code main...feature/export -- README.md src/search.js
+git diff main...feature/search -- src/search.js
+git diff main...feature/export -- src/export.js
+Observed output and exit status: __________
+
+6. Expected graph: both feature branches descend from main; search has the original published commit followed by its corrective commit; export has its original commit followed by the second-copy commit. Each local feature tip matches its origin/ reference after the actions above. Check the remote directly as well.
+git log --graph --decorate --oneline --all
+git rev-parse feature/search origin/feature/search feature/export origin/feature/export
+git ls-remote --branches origin feature/search feature/export
+Observed graph, actual identifiers, and any difference from expectation: __________
+
+Final search-branch result: __________
+Final export-branch result: __________
+What is local, what is published, and what evidence supports that distinction: __________
+
+Verified course plan date: 2026-11-03

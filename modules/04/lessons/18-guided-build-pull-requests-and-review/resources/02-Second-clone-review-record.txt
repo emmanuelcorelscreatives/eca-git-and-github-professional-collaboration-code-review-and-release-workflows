@@ -1,0 +1,21 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 18: Guided build: Pull requests and review
+Resource: Second-clone review record
+Purpose: Keep a reproducible simulated review record separate from the pull request and distinguish it from a peer approval.
+
+Save as review-record.txt outside both repository clones.
+
+SIMULATED REVIEW — NOT A GITHUB APPROVAL
+Issue: #12 [replace with your issue]
+Pull request: [paste the actual pull request address]
+Inspected commit: [paste output of git rev-parse --short HEAD from review-copy]
+Concern: The proposed trim expression changes a meaningful title with surrounding spaces. The issue requires meaningful text to stay exactly as entered.
+Reproduction: node -e "const assert=require('node:assert/strict'); const {displayTitle}=require('./src/displayTitle'); assert.equal(displayTitle('  Report  '),'  Report  ')"
+Observed result before revision: [record the actual assertion result]
+Requested revision: Add a test for the spaced meaningful title and preserve its original text while retaining the blank-title fallback.
+Revised commit: [paste the new output of git rev-parse --short HEAD from review-copy]
+Recheck: [record the actual results of node --test and the same assertion]
+Outcome: [state whether the concern is resolved based on the revised diff and recheck]
+
+This file is an exercise record, not a GitHub review, approval, or substitute for a required peer review.
+
+Verified course plan date: 2026-11-03

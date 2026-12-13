@@ -1,0 +1,55 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 20: Conflict anatomy
+Resource: Conflict anatomy practice setup
+Purpose: Create the two working copies and three versions of the shipping rule used in the demonstration.
+
+Run these commands in a disposable directory in a POSIX shell. The final merge command belongs to the on-screen demonstration; stop the setup after the fetch and configuration commands.
+
+mkdir conflict-anatomy-demo
+cd conflict-anatomy-demo
+git init --bare shared.git
+git clone shared.git first-copy
+git -C first-copy switch -c main
+mkdir -p first-copy/src
+cat > first-copy/src/shipping.js <<'EOF'
+export function shippingMessage(total) {
+  if (total >= 50) return "Free shipping";
+  return "Shipping: $5";
+}
+EOF
+git -C first-copy add src/shipping.js
+git -C first-copy -c user.name='Example Contributor' -c user.email='contributor@example.invalid' commit -m 'Add shipping message'
+git -C first-copy push -u origin main
+git --git-dir=shared.git symbolic-ref HEAD refs/heads/main
+git clone shared.git second-copy
+git -C first-copy switch -c cost-policy
+cat > first-copy/src/shipping.js <<'EOF'
+export function shippingMessage(total) {
+  if (total >= 75) return "Free shipping";
+  return "Shipping: $5";
+}
+EOF
+git -C first-copy -c user.name='Example Contributor' -c user.email='contributor@example.invalid' commit -am 'Raise free shipping threshold'
+git -C second-copy switch -c spring-promo
+cat > second-copy/src/shipping.js <<'EOF'
+export function shippingMessage(total) {
+  if (total >= 40) return "Free shipping";
+  return "Shipping: $5";
+}
+EOF
+git -C second-copy -c user.name='Example Contributor' -c user.email='contributor@example.invalid' commit -am 'Lower free shipping threshold for promotion'
+git -C second-copy push -u origin spring-promo
+git -C first-copy fetch origin
+git -C first-copy config merge.conflictStyle diff3
+
+Demonstration commands, in order:
+git -C first-copy show main:src/shipping.js
+git -C first-copy show cost-policy:src/shipping.js
+git -C second-copy show spring-promo:src/shipping.js
+git -C first-copy merge origin/spring-promo
+git -C first-copy status --short
+git -C first-copy show :1:src/shipping.js
+git -C first-copy show :2:src/shipping.js
+git -C first-copy show :3:src/shipping.js
+sed -n '1,16p' first-copy/src/shipping.js
+
+Verified course plan date: 2026-11-03

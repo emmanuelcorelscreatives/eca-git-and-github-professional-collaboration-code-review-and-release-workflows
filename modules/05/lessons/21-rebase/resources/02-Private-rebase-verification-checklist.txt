@@ -1,0 +1,23 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 21: Rebase
+Resource: Private rebase verification checklist
+Purpose: Provide a compact safety and verification sequence for replaying an unshared branch onto a new base.
+
+BEFORE THE REBASE
+[ ] Confirm the commits are private and no collaborator has based work on them.
+[ ] Check which branch is currently selected.
+[ ] Confirm the working tree and index are clean.
+[ ] Inspect the graph and name the intended new base.
+[ ] Record the identities of the commits that will be replayed.
+
+AFTER THE REBASE
+[ ] Inspect the graph again.
+[ ] Confirm the branch now begins from the intended new base.
+[ ] Confirm every replayed commit has a new identity.
+[ ] Compare parent identities to explain why the identities changed.
+[ ] Check the branch diff relative to its new base.
+[ ] Run the project’s relevant validation before sharing the rewritten branch.
+
+CORE EXPLANATION
+A rebase does not relocate existing commits. It reapplies their changes, creates replacement commit objects with a new parent chain, and moves the branch name to the new tip.
+
+Verified course plan date: 2026-11-03

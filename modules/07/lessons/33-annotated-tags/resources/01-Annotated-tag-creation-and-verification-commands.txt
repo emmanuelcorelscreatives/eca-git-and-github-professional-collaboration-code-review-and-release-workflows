@@ -1,0 +1,57 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 33: Annotated tags
+Resource: Annotated tag creation and verification commands
+Purpose: Provide a reusable command sequence for creating a local annotated release tag and comparing its resolved target with the intended commit before publication.
+
+Git Bash, bash, or zsh:
+
+cd ~/projects/launchpad-app
+
+git status --short --branch
+git log -1 --format="%H%n%s"
+
+intended_commit=$(git rev-parse HEAD)
+printf 'Intended commit: %s\n' "$intended_commit"
+
+git tag --list v1.4.0
+
+git tag -a v1.4.0 -m "Release v1.4.0" "$intended_commit"
+
+git tag --list v1.4.0
+git cat-file -t v1.4.0
+git show --no-patch v1.4.0
+
+printf 'Tag object: %s\n' "$(git rev-parse v1.4.0)"
+tagged_commit=$(git rev-parse 'v1.4.0^{commit}')
+printf 'Target commit: %s\n' "$tagged_commit"
+
+printf 'Intended commit: %s\nTagged commit:   %s\n' "$intended_commit" "$tagged_commit"
+
+if [ "$intended_commit" = "$tagged_commit" ]; then
+  echo "Verified: v1.4.0 points to the intended commit."
+else
+  echo "STOP: tag target does not match."
+fi
+
+git log -1 --decorate --format="%H%n%D%n%s" 'v1.4.0^{commit}'
+
+PowerShell variable and comparison equivalents:
+
+$intended_commit = git rev-parse HEAD
+Write-Output "Intended commit: $intended_commit"
+
+git tag --list v1.4.0
+git tag -a v1.4.0 -m "Release v1.4.0" $intended_commit
+
+git cat-file -t v1.4.0
+git show --no-patch v1.4.0
+
+$tagged_commit = git rev-parse 'v1.4.0^{commit}'
+Write-Output "Tagged commit: $tagged_commit"
+
+if ($intended_commit -eq $tagged_commit) {
+  Write-Output "Verified: v1.4.0 points to the intended commit."
+} else {
+  Write-Output "STOP: tag target does not match."
+}
+
+Verified course plan date: 2026-11-03

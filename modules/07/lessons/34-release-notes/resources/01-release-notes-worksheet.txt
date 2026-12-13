@@ -1,0 +1,105 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 34: Release notes
+Resource: release-notes-worksheet.txt
+Purpose: Provide a reusable method, template, completed example, and final review checklist for concise user-facing release notes.
+
+RELEASE NOTES WORKSHEET
+
+RELEASE DETAILS
+Release title:
+Tag:
+Previous release or tag:
+Primary audience:
+Reviewed pull requests or approved changes:
+
+1. COLLECT VERIFIED CHANGE INFORMATION
+For each reviewed change, record:
+
+Change reference:
+Observed behavior before the change:
+Observed behavior after the change:
+Who notices the change:
+Action required during upgrade:
+Known boundary or limitation:
+
+2. CLASSIFY EACH CHANGE
+Place each change in one category:
+- Highlight: a new user-visible capability.
+- Fixed: a corrected user-visible behavior.
+- Before you upgrade: an action required to preserve expected behavior.
+- Known limitation: a relevant boundary that remains after release.
+- Internal only: an implementation change that does not need a user-facing note.
+
+3. TRANSLATE IMPLEMENTATION LANGUAGE
+Instead of: Add overdue query filter.
+Write: Use the Overdue filter to find open tasks whose due dates have passed.
+
+Instead of: Fix date normalization.
+Write: Due dates now display using the user's local calendar date.
+
+Instead of: Rename page-size variable.
+Write an upgrade instruction that identifies the affected audience, required action, timing, and consequence of taking no action.
+
+Instead of: Refactor filter service.
+Omit the item when it does not change observable behavior.
+
+4. RELEASE-NOTE TEMPLATE
+
+[Release title]
+
+[One or two sentences summarizing the practical effect of the release.]
+
+## Highlights
+- [New user-visible capability and its practical benefit.] [Change reference]
+
+## Fixed
+- [Corrected behavior stated from the user's point of view.] [Change reference]
+
+## Before you upgrade
+- [Affected audience]: [required action] before [relevant timing]. If this action is not completed, [observable consequence]. [Change reference]
+
+If no reviewed change requires migration, write "No migration steps are required" or omit this section.
+
+## Known limitations
+- [Specific boundary of the released behavior.]
+
+## References
+- [Reviewed pull request or approved change]
+
+5. COMPLETED EXAMPLE
+
+v1.2.0 — Overdue task filtering and date display fixes
+
+This release adds an Overdue filter for open tasks, corrects due-date display in local time, and changes the self-hosted page-size configuration name.
+
+## Highlights
+- Use the new Overdue filter to show open tasks whose due date has passed. #84
+
+## Fixed
+- Due dates now display using the user's local calendar date. #87
+
+## Before you upgrade
+Self-hosted administrators: replace `TASKS_PAGE_SIZE` with `TASK_PAGE_SIZE` before restarting the application. The old name is no longer read; if it remains, the application uses its default page size. #89
+
+## Known limitations
+- The Overdue filter includes only open tasks. Completed tasks do not appear in this view.
+
+## References
+- #84
+- #87
+- #89
+
+6. FINAL REVIEW CHECKLIST
+[ ] The opening summarizes the practical effect of the release.
+[ ] Every behavior claim is supported by a reviewed change.
+[ ] New capabilities are separated from corrected behavior.
+[ ] Required upgrade actions identify who must act.
+[ ] Each upgrade instruction explains what to do and when.
+[ ] The consequence of skipping a required action is clear.
+[ ] Relevant limitations are specific and observable.
+[ ] Internal-only commits and filenames are omitted unless users need them.
+[ ] Product labels and configuration names use exact capitalization.
+[ ] Vague phrases such as "various improvements" have been replaced with specific behavior.
+[ ] Pull request or change references remain available for traceability.
+[ ] The notes do not make claims beyond the reviewed release information.
+
+Verified course plan date: 2026-11-03

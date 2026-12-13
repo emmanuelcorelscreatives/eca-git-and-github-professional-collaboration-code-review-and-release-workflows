@@ -1,0 +1,20 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 42: Guided build: Undo and incident recovery
+Resource: Recovery evidence record
+Purpose: Capture the observed failure, its cause, the published correction, and the result on the shared branch.
+
+Symptom and expected behavior:
+Affected branch and revision:
+Original check command:
+Original failing test and actual versus expected result:
+Known-good revision and result from the same check:
+Bad commit full ID and relevant patch:
+Reason for choosing a revert or a focused fix:
+Corrective branch and commit full ID:
+Corrective diff reviewed; unrelated changes found, if any:
+Result of the repeated check on the corrective branch:
+Pull request and required review/check results:
+Resulting commit ID on main after merge:
+Result of the repeated check on updated main:
+Remaining follow-up:
+
+Verified course plan date: 2026-11-03

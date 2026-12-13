@@ -1,0 +1,39 @@
+# Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 28: Issue templates and labels
+# Resource: bug_report.yml
+# Purpose: Copyable GitHub issue form for the demonstrated training repository.
+#
+# Save as .github/ISSUE_TEMPLATE/bug_report.yml on the repository's default branch:
+
+name: Bug report
+description: Report a reproducible problem in the course app.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the starting state and the exact action.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: App version or revision
+      placeholder: Version number or commit, if known
+    validations:
+      required: false
+
+# Verified course plan date: 2026-11-03

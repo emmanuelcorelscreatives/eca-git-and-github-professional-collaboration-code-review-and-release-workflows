@@ -1,0 +1,30 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 23: Safe abort and recovery
+Resource: Disposable recovery practice commands
+Purpose: Reproduce the two recovery routes in a new local repository.
+
+Run in Git Bash, or a macOS or Linux terminal, with Git authorship already configured. Use a new directory; the hard reset below is an intentional mistake and can discard uncommitted changes.
+
+mkdir recovery-lab
+cd recovery-lab
+git init -b main
+printf 'status=ready\n' > app.txt
+git add app.txt
+git commit -m "Start recovery practice"
+git switch -c private-edit
+printf 'status=draft\n' > app.txt
+git commit -am "Draft status"
+printf 'status=draft\nnote=local\n' > app.txt
+git commit -am "Add local note"
+git branch backup/private-edit
+git switch main
+printf 'status=published\n' > app.txt
+git commit -am "Publish status"
+git switch private-edit
+
+In-progress route: run git rebase main, then git status. If Git reports the prepared rebase conflict, run git rebase --abort. Check with git status and git rev-parse private-edit backup/private-edit; the two branch tips should match.
+
+Completed-mistake route: confirm git status reports a clean working tree. Only in this disposable repository, run git reset --hard main. Run git status and git reflog show private-edit -4. Read the reflog: in this exact sequence, private-edit@{1} is the pre-reset tip. Inspect it with git show --stat --oneline "private-edit@{1}". Preserve it with git branch recovered/from-reflog "private-edit@{1}".
+
+Backup route and verification: run git branch recovered/from-backup backup/private-edit. Compare with git rev-parse recovered/from-reflog recovered/from-backup and git diff --exit-code recovered/from-reflog recovered/from-backup. Then run git switch recovered/from-reflog, git status, and git log -1 --format='%h %s'. Do not assume the reflog position will be @‌{1} after a different sequence of operations; inspect the entries first.
+
+Verified course plan date: 2026-11-03

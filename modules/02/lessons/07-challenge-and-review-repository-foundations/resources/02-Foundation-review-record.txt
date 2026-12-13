@@ -1,0 +1,31 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 7: Challenge and review: Repository foundations
+Resource: Foundation review record
+Purpose: Capture the staged-path explanation, correction, and observed verification without adding the record to the exercise commit.
+
+Repository or exercise copy: __________
+Starting commit identifier and subject: __________
+Status before fixture (expected: no listed paths): __________
+
+Before correction:
+Staged path 1: __________
+Content shown in its staged diff: __________
+Reason to include or remove it: __________
+Staged path 2: __________
+Content shown in its staged diff: __________
+Reason to include or remove it: __________
+Unstaged edit shown by git diff -- README.md: __________
+
+Correction command used: __________
+Why it does not discard the unstaged README edit: __________
+Status immediately after unstaging: __________
+Status after removing only the disposable fixture file: __________
+Staged paths and content immediately before commit: __________
+
+Final commit identifier and subject: __________
+Files reported by git show --stat --oneline HEAD: __________
+Remaining status and README diff: __________
+Difference between expected and observed results, if any, and what you did about it: __________
+
+Independent challenge, about 35 minutes: Create a separate repository with a clean initial commit and a README that another contributor can use to start the application. Add an accidental staged file and then make a valuable unstaged edit. Inventory and justify every staged path, correct the staged set without losing the unstaged edit, and fill in a fresh copy of this record. Keep your fixture commands, repository or exercise copy, and record together.
+
+Verified course plan date: 2026-11-03

@@ -1,0 +1,39 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 47: Recovery exercise
+Resource: Local simulated checkout release
+Purpose: Create an isolated, reproducible bad-release fixture for the recovery exercise. Run in a POSIX-style shell with Git and Python 3 available; on Windows, Git Bash can run the shell commands and the Python invocation may be "py -3".
+
+Run these commands in a directory where you want a new, separate exercise repository:
+
+mkdir capstone-recovery-sim
+cd capstone-recovery-sim
+git init -b main
+git config user.name "Fixture Author"
+git config user.email "fixture@example.invalid"
+printf '__pycache__/\n*.pyc\n' > .gitignore
+mkdir tests
+cat > checkout.py <<'EOF'
+def total(subtotal, shipping):
+    return subtotal + shipping
+EOF
+cat > tests/test_checkout.py <<'EOF'
+import unittest
+from checkout import total
+
+class CheckoutTests(unittest.TestCase):
+    def test_free_shipping(self):
+        self.assertEqual(total(10, 0), 10)
+EOF
+git add .gitignore checkout.py tests/test_checkout.py
+git commit -m "Add checkout and free-shipping check"
+cat > checkout.py <<'EOF'
+def total(subtotal, shipping):
+    return subtotal
+EOF
+git add checkout.py
+git commit -m "Waive shipping on all orders"
+git tag -a v0.1.0 -m "Simulated checkout release"
+python3 -m unittest discover -s tests -v
+
+The final command runs only the original free-shipping check. This repository is local; it does not deploy or change an existing capstone.
+
+Verified course plan date: 2026-11-03

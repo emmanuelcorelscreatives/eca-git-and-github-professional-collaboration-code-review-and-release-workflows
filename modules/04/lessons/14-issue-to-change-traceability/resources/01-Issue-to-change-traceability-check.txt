@@ -1,0 +1,11 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 14: Issue-to-change traceability
+Resource: Issue-to-change traceability check
+Purpose: A reusable check for connecting one proposed change to the issue it addresses.
+
+1. Read the issue. Note the observed problem, desired behavior, and every acceptance check.
+2. Identify the published branch that proposes the correction. Confirm the pull request compares that branch with the intended base branch.
+3. Confirm the issue number and repository. If the pull request proposes to satisfy the whole issue and targets the default branch, put a closing reference such as Closes #1 in its description, replacing #1 with the real issue number.
+4. After creating the pull request, follow its issue link and confirm it opens the intended problem. Check that the issue's Development area points back to the pull request.
+5. Treat the link as a statement of intent, not evidence that the acceptance checks pass.
+
+Verified course plan date: 2026-11-03

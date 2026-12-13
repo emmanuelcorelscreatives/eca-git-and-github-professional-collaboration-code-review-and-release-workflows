@@ -1,0 +1,23 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 45: Review cycle
+Resource: Review-cycle record
+Purpose: Capture the real issue, review, validation, and resulting merge commit. GitHub documents pull request creation, reviews, merge controls, and the CLI mergeCommit field. ([cli.github.com](https://cli.github.com/manual/gh_pr_create?utm_source=openai))
+
+Planned issue reference: ______
+Feature branch: feature/task-search (or your capstone branch)
+Pull request reference: ______
+Base branch: ______
+Acceptance check 1 — case-insensitive match: observed evidence ______
+Acceptance check 2 — empty query returns all: observed evidence ______
+Acceptance check 3 — surrounding spaces ignored: observed evidence ______
+Test command and observed result before review: ______
+Reviewer's actual concern and review reference: ______
+Revision commit and added or changed test: ______
+Test command and observed result after revision: ______
+Reviewer follow-up and applicable required-check state: ______
+Repository's permitted merge method used: ______
+Pull request's resulting merge commit identifier: ______
+Merged state verified: ______
+
+If practicing without another contributor, label your notes 'simulated review'; do not record them as a collaborator's submitted review or approval.
+
+Verified course plan date: 2026-11-03

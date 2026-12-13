@@ -1,0 +1,13 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 3: Identity and authentication
+Resource: Identity and repository-access checklist
+Purpose: A compact record to use when repeating the lesson on your own machine.
+
+□ Record the output of `git --version` and whether your repository is on GitHub.com or an organization-provided host.
+□ Choose a commit email connected to your GitHub account, or its provided no-reply address. GitHub uses commit email to associate command-line commits with an account. ([docs.github.com](https://docs.github.com/en/account-and-profile/concepts/email-addresses?utm_source=openai))
+□ Set your own name and chosen email with `git config --global user.name "YOUR NAME"` and `git config --global user.email "YOUR CHOSEN EMAIL"`. Check the effective values with `git config --show-origin --get user.name` and `git config --show-origin --get user.email`; repository settings can override global settings. ([git-scm.com](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup?utm_source=openai))
+□ For approved SSH access, check for an existing key before generating a new one. Add only the `.pub` file to GitHub as an authentication key; keep the private key and passphrase private. ([docs.github.com](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent?platform=windows&source=post_page-----d7f5df029320--------------------------------&utm_source=openai))
+□ Run `ssh -T git@github.com`. If asked to trust a host key, compare its fingerprint with GitHub’s published fingerprints first. A successful account-authentication message does not mean the account can access every repository. ([docs.github.com](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection?platform=linux&utm_source=openai))
+□ Copy the training repository’s SSH address from its GitHub page. Use `git ls-remote "$(pbpaste)"`, followed immediately by `echo $?` on macOS, to check read access; this does not test permission to push. ([docs.github.com](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository?source=post_page---------------------------))
+□ Confirm the write access your course work requires with the repository maintainer. If SSH is unavailable, follow your organization’s approved HTTPS setup using Git Credential Manager or an appropriately restricted token; organization approval may apply. ([docs.github.com](https://docs.github.com/en/repositories/creating-and-managing-repositories/troubleshooting-cloning-errors?utm_source=openai))
+
+Verified course plan date: 2026-11-03

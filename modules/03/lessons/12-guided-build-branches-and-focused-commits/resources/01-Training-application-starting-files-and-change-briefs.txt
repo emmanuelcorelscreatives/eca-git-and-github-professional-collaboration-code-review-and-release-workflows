@@ -1,0 +1,76 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 12: Guided build: Branches and focused commits
+Resource: Training application starting files and change briefs
+Purpose: Provide the exact existing-file baseline and expected edits used in the demonstration.
+
+Use these as the already-committed starting files on the training repository’s shared main branch. This is reference content for the demonstrated application, not an additional change to stage in either feature branch.
+
+cart.py
+```python
+def subtotal_cents(items):
+    return sum(item['unit_cents'] for item in items)
+```
+
+tests/test_cart.py
+```python
+import unittest
+
+from cart import subtotal_cents
+
+
+class CartTests(unittest.TestCase):
+    def test_one_item(self):
+        self.assertEqual(
+            subtotal_cents([{'unit_cents': 125, 'quantity': 1}]),
+            125,
+        )
+
+    def test_empty_cart(self):
+        self.assertEqual(subtotal_cents([]), 0)
+```
+
+shipping.py
+```python
+def delivery_estimate(days):
+    return f'Delivery in {days} days'
+```
+
+tests/test_shipping.py
+```python
+import unittest
+
+from shipping import delivery_estimate
+
+
+class ShippingTests(unittest.TestCase):
+    def test_multiple_days(self):
+        self.assertEqual(delivery_estimate(2), 'Delivery in 2 days')
+```
+
+Cart brief, on feat/cart-quantities: make subtotal_cents multiply each item’s unit_cents by its quantity. Add this method inside CartTests:
+```python
+    def test_mixed_quantities(self):
+        items = [
+            {'unit_cents': 125, 'quantity': 2},
+            {'unit_cents': 50, 'quantity': 3},
+        ]
+        self.assertEqual(subtotal_cents(items), 400)
+```
+Change only the return line in cart.py to:
+```python
+    return sum(item['unit_cents'] * item['quantity'] for item in items)
+```
+
+Delivery brief, on fix/singular-delivery-day: use the singular word for one day and preserve the plural for other values. Add this method inside ShippingTests:
+```python
+    def test_one_day_uses_singular(self):
+        self.assertEqual(delivery_estimate(1), 'Delivery in 1 day')
+```
+Change shipping.py to:
+```python
+def delivery_estimate(days):
+    unit = 'day' if days == 1 else 'days'
+    return f'Delivery in {days} {unit}'
+```
+Run tests from the repository root with `python -m unittest discover -s tests -v`. Use `python3` in place of `python` on a system where that is the Python command. If your existing training application uses different files, apply the two briefs to its equivalent cart and delivery behavior while keeping each test with its own branch.
+
+Verified course plan date: 2026-11-03

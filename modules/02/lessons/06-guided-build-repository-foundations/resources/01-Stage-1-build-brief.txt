@@ -1,0 +1,7 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 6: Guided build: Repository foundations
+Resource: Stage 1 build brief
+Purpose: Define the baseline to build and keep for the next stage.
+
+Build a local Git repository called training-repo on main. Its initial commit should contain exactly these intended starter files: .gitignore, README.md, app.py, and tests/test_app.py. The application prints its empty-list message when run from the repository root. The README states the purpose, prerequisites, run command, expected application output, and test command. Before committing, run the documented application and tests and inspect the exact staged snapshot. After committing, inspect the commit and confirm that git status --short has no output. Keep the repository. Keep the completed setup record separately in your course notes, outside training-repo.
+
+Verified course plan date: 2026-11-03

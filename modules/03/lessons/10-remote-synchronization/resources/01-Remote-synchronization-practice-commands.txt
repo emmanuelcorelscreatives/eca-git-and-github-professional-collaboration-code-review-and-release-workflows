@@ -1,0 +1,54 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 10: Remote synchronization
+Resource: Remote synchronization practice commands
+Purpose: Recreate the two-copy exercise in a disposable local repository and compare fetch, pull, and push.
+
+Run these commands in a macOS Terminal with Git authorship already configured. Use a new remote-sync-demo directory so the names do not collide with existing files. Stop if mkdir or any setup command fails; never enter a pre-existing exercise directory.
+
+Set up the shared repository and two working copies:
+mkdir "$HOME/remote-sync-demo"
+cd "$HOME/remote-sync-demo"
+git init --bare --initial-branch=main origin.git
+git clone origin.git copy-a
+cd copy-a
+printf '# Sync lab\n' > README.md
+git add README.md
+git commit -m "Start sync exercise"
+git push -u origin main
+cd ..
+git clone origin.git copy-b
+
+Make separate local and published changes:
+cd copy-a
+printf 'Local draft notes.\n' > local-notes.txt
+git add local-notes.txt
+git commit -m "Add local notes"
+cd ../copy-b
+printf 'Shared checklist.\n' > shared-checklist.txt
+git add shared-checklist.txt
+git commit -m "Add shared checklist"
+git push origin main
+
+Inspect and integrate from copy-a:
+cd ../copy-a
+git status -sb
+git fetch origin
+git status -sb
+git log --oneline --graph --decorate --all
+git push origin main
+# The preceding push is expected to be rejected; continue with the next command.
+git status --porcelain
+git pull --no-rebase --no-edit origin main
+git log --oneline --graph --decorate --all
+git push origin main
+git status -sb
+
+Bring copy-b forward without a separate local commit:
+cd ../copy-b
+git fetch origin
+git status -sb
+git log --oneline --graph --decorate --all
+git pull --ff-only origin main
+git status -sb
+git log --oneline --graph --decorate --all
+
+Verified course plan date: 2026-11-03

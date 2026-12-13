@@ -1,0 +1,29 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 24: Guided build: Conflicts and history editing
+Resource: Conflict edits
+Purpose: Supply the exact tentative edit and, after aborting and restarting the rebase, the final function and test edits.
+
+TENTATIVE EDIT — use only during the first interrupted rebase; do not stage it:
+cat > app/notice.py <<'PY'
+def notice(name):
+    return f"Hello, {name.strip()}"
+PY
+
+FINAL EDITS — use only after git rebase --abort and the second git rebase main:
+cat > app/notice.py <<'PY'
+def notice(name):
+    return f"Hello, {name.strip()}!"
+PY
+cat > tests/test_trim.py <<'PY'
+import unittest
+from app.notice import notice
+
+class TrimTests(unittest.TestCase):
+    def test_surrounding_spaces(self):
+        self.assertEqual(notice("  Sam  "), "Hello, Sam!")
+
+if __name__ == "__main__":
+    unittest.main()
+PY
+
+
+Verified course plan date: 2026-11-03

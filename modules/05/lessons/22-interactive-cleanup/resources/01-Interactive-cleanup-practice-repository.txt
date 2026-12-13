@@ -1,0 +1,41 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 22: Interactive cleanup
+Resource: Interactive cleanup practice repository
+Purpose: Create the local, unpublished three-commit example used in the demonstration. Run these Bash commands in a directory where the example folder does not already exist; Git authorship is assumed to be configured.
+
+mkdir status-summary-demo
+cd status-summary-demo
+git init -b main
+printf '# Status summary demo\n\nRun the examples with Python 3.\n' > README.md
+git add README.md
+git commit -m "Start example"
+git switch -c feature/status-summary
+printf '\nThe status summary reports the number of open tasks.\n' >> README.md
+git add README.md
+git commit -m "Update docs"
+mkdir -p src tests
+printf 'def summary(count):\n    return f"{count} open tasks"\n' > src/status.py
+git add src/status.py
+git commit -m "Add summary output"
+printf 'import unittest\nfrom src.status import summary\n\nclass SummaryTest(unittest.TestCase):\n    def test_open_tasks(self):\n        self.assertEqual(summary(2), "2 open tasks")\n' > tests/test_status.py
+git add tests/test_status.py
+git commit -m "Test summary output"
+
+Practice sequence:
+git status --short
+git remote -v
+git log --format=%s --reverse main..HEAD
+git branch backup/status-summary-before-cleanup
+git rebase -i --no-autosquash HEAD~3
+
+In the editor, keep the three commit identifiers Git supplies. Set their instructions, in order, to: reword Update docs; pick Add summary output; squash Test summary output. Save the plan. Set the first edited message to "Document status summary output" and the combined message to "Add status summary and tests".
+
+Inspection:
+git log --graph --oneline --decorate --all
+git diff --exit-code backup/status-summary-before-cleanup HEAD
+git diff main...HEAD
+python3 -B -m unittest discover -s tests
+git status --short
+
+Git reference for the practice actions: an interactive plan runs from oldest to newest, and reword and squash have distinct effects. ([git-scm.com](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History?utm_source=openai)) Creating the backup branch records the current commit without switching branches. ([git-scm.com](https://git-scm.com/docs/git-branch?utm_source=openai)) The reverse log option changes the displayed commit order. ([git-scm.com](https://git-scm.com/docs/git-log?utm_source=openai)) A three-dot diff compares the branch tip against its common ancestor with the named base. ([git-scm.com](https://git-scm.com/docs/git-diff?utm_source=openai)) Short status lists changed paths rather than printing a clean-state message. ([git-scm.com](https://git-scm.com/docs/git-status?utm_source=openai))
+
+Verified course plan date: 2026-11-03

@@ -1,0 +1,12 @@
+Git and GitHub: Professional Collaboration, Code Review and Release Workflows — Lesson 24: Guided build: Conflicts and history editing
+Resource: Verification and evidence
+Purpose: Keep the recovery checks and retained evidence together for independent practice.
+
+Before rebase: git status --short is empty; git log --graph --oneline --decorate --all shows the two branches diverging; save ../starting-graph.txt.
+During the first stop: git status identifies the rebase and app/notice.py conflict; git rebase --show-current-patch identifies the replayed feature commit. After the tentative edit, the basic behavior test fails.
+After git rebase --abort: git status --short is empty; git rev-parse HEAD backup/trim-name-before-rebase prints matching IDs.
+Before git rebase --continue: both tests pass; git diff --cached --check reports no whitespace errors; git diff --cached contains both the trimmed name and exclamation mark, plus the updated trim assertion.
+After continuing: git status --short is empty; both tests pass; git log main..feature/trim-name --oneline shows one feature commit. Save ../final-graph.txt and ../recovery-trail.txt outside the repository.
+Git command reference: rebase stop, continue, abort, and current patch ([git-scm.com](https://git-scm.com/docs/git-rebase)); unmerged status ([git-scm.com](https://git-scm.com/docs/git-status?utm_source=openai)); staged and commit diffs ([git-scm.com](https://git-scm.com/docs/git-diff)); graph display ([git-scm.com](https://git-scm.com/docs/git-log?utm_source=openai)); backup branch behavior ([git-scm.com](https://git-scm.com/docs/git-branch)).
+
+Verified course plan date: 2026-11-03
